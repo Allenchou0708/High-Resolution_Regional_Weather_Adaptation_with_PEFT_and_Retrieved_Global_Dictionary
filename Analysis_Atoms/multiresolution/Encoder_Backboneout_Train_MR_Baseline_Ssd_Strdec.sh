@@ -1,0 +1,143 @@
+#!/bin/bash
+
+GPU=${1:-0}  # 如果使用者沒給參數，就用 GPU 0
+export CUDA_VISIBLE_DEVICES=$GPU
+
+# ntu
+python /home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout.py \
+    --mode train \
+    --log_flag \
+    --count_params \
+    --freeze_stage2 \
+    --data_dir /home/aimlab/ylchou109/regrid_hrrr_nc_check \
+    --root_dir /home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2 \
+    --file_prefix MR_Baseline_Ssd_Strdec \
+    --leadtime 6 \
+    --rollout_step 1 \
+    --lr 1e-4 \
+    --batch_size 3 \
+    --epochs 30 \
+    --weight_decay 5e-2 \
+    --r 128 \
+    --lora_alpha 256 \
+    --scheduler_type cosine_warmup \
+    --warmup_ratio 0.1 \
+    --codebook_path /home/aimlab/ylchou109/Pei_heng_weight/codebook/Noalign-encoder-64K-1mon.pth \
+    --codebook_size 64 \
+    --lambda_rd_init 0.8 \
+    --peft_method lora_strdec \
+    --finetune_mode samescale_d \
+    --aurora_model small \
+    --patch_size 4 \
+    --dataset hrrr_regrid \
+    --crop_mode "1/16"\
+    --use_month \
+    --num_workers 8 \
+    --multiresolution None \
+    --alpha_1_2 0.0 \
+    --alpha_1_4 0.0
+
+
+# python /scratch3/users/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout.py \
+#     --mode train \
+#     --log_flag \
+#     --count_params \
+#     --freeze_stage2 \
+#     --data_dir /scratch4/users/yl_hrrr/2021/202101/scratch3/hrrr_data/ \
+#     --root_dir /scratch3/users/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2 \
+#     --file_prefix MR_Stronger_Strdec \
+#     --leadtime 6 \
+#     --rollout_step 1 \
+#     --lr 1e-4 \
+#     --batch_size 1 \
+#     --epochs 30 \
+#     --weight_decay 5e-2 \
+#     --r 128 \
+#     --lora_alpha 256 \
+#     --scheduler_type cosine_warmup \
+#     --warmup_ratio 0.1 \
+#     --codebook_path /scratch3/users/ylchou109/Pei_heng_weight/codebook/Noalign-encoder-64K-1mon.pth \
+#     --codebook_size 64 \
+#     --lambda_rd_init 0.8 \
+#     --peft_method lora_strdec \
+#     --finetune_mode samescale_d \
+#     --aurora_model small \
+#     --patch_size 4 \
+#     --dataset hrrr_regrid \
+#     --crop_mode "1/16"\
+#     --use_month \
+#     --num_workers 8 \
+#     --multiresolution Half_Quarter \
+#     --alpha_1_2 0.5 \
+#     --alpha_1_4 0.5
+
+# # 108
+# python /scratch3/allenchou78/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout.py \
+#     --mode train \
+#     --log_flag \
+#     --count_params \
+#     --freeze_stage2 \
+#     --data_dir /scratch3/allenchou78/test_hrrr_regrid_nc \
+#     --root_dir /scratch3/allenchou78/Allen_Taiwan-Aurora-Foundation-Model/Stage2 \
+#     --file_prefix MR_Baseline_Ssd_Strdec \
+#     --leadtime 6 \
+#     --rollout_step 1 \
+#     --lr 1e-4 \
+#     --batch_size 3 \
+#     --epochs 30 \
+#     --weight_decay 5e-2 \
+#     --r 128 \
+#     --lora_alpha 256 \
+#     --scheduler_type cosine_warmup \
+#     --warmup_ratio 0.1 \
+#     --codebook_path /scratch3/allenchou78/Pei_heng_weight/codebook/Noalign-encoder-64K-1mon.pth \
+#     --codebook_size 64 \
+#     --lambda_rd_init 0.8 \
+#     --peft_method lora_strdec \
+#     --finetune_mode samescale_d \
+#     --aurora_model small \
+#     --patch_size 4 \
+#     --dataset hrrr_regrid \
+#     --crop_mode "1/16"\
+#     --use_month \
+#     --num_workers 8 \
+#     --multiresolution None \
+#     --alpha_1_2 0.0 \
+#     --alpha_1_4 0.0
+
+# nano5
+python /work/allenchou78/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout.py \
+    --mode train \
+    --log_flag \
+    --count_params \
+    --freeze_stage2 \
+    --data_dir /work/allenchou78/regrid_hrrr_nc_check \
+    --root_dir /work/allenchou78/Allen_Taiwan-Aurora-Foundation-Model/Stage2 \
+    --file_prefix MR_Baseline_Ssd_Strdec_dev \
+    --leadtime 6 \
+    --rollout_step 1 \
+    --lr 1e-4 \
+    --batch_size 3 \
+    --epochs 30 \
+    --weight_decay 5e-2 \
+    --r 128 \
+    --lora_alpha 256 \
+    --scheduler_type cosine_warmup \
+    --warmup_ratio 0.1 \
+    --codebook_path /work/allenchou78/Pei_heng_weight/codebook/Noalign-encoder-64K-1mon.pth \
+    --codebook_size 64 \
+    --lambda_rd_init 0.8 \
+    --peft_method lora_strdec \
+    --finetune_mode samescale_d \
+    --aurora_model small \
+    --patch_size 4 \
+    --dataset hrrr_regrid \
+    --crop_mode "1/16"\
+    --use_month \
+    --num_workers 8 \
+    --multiresolution None \
+    --alpha_1_2 0.0 \
+    --alpha_1_4 0.0
+
+# --data_dir /scratch4/users/era5_us_regrid \
+    # --enable_lambda_generator \

@@ -1,0 +1,2025 @@
+nohup: ignoring input
+wandb: Currently logged in as: 30033allen (30033allen-national-chengchi-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run yrvj1it2
+wandb: Tracking run with wandb version 0.23.1
+wandb: Run data is saved locally in /home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/wandb/run-20260111_052052-yrvj1it2
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Div_Hdiv_Check_Div_On
+wandb: ⭐️ View project at https://wandb.ai/30033allen-national-chengchi-university/Aurora_Stage2
+wandb: 🚀 View run at https://wandb.ai/30033allen-national-chengchi-university/Aurora_Stage2/runs/yrvj1it2
+2026-01-11 05:20:53,598 - INFO - Using GPU 1 : NVIDIA RTX 6000 Ada Generation
+2026-01-11 05:20:53,599 - INFO - GPU Memory: 50.9 GB
+2026-01-11 05:20:53,599 - INFO - Enabled TF32 acceleration
+2026-01-11 05:20:53,600 - INFO - Stage 2 Training
+2026-01-11 05:20:53,600 - INFO - Using Aurora Small with SoftVQ 
+2026-01-11 05:20:54,954 - INFO - Loading official pretrained weights: aurora-0.25-small-pretrained.ckpt
+2026-01-11 05:20:55,518 - INFO - official missing key = []
+2026-01-11 05:20:55,518 - INFO - official unexpected key = []
+2026-01-11 05:20:55,518 - INFO - Using original RD approach: VQDConv only (no SoftVQ)
+2026-01-11 05:20:55,521 - INFO - lambda_generator (conv) initialized: output=0.8028 (trainable, init=0.8000)
+2026-01-11 05:20:55,521 - INFO - Using Lora Slight
+2026-01-11 05:20:55,927 - INFO - Loading first stage codebook from: /home/aimlab/ylchou109/Pei_heng_weight/codebook/Noalign-encoder-64K-1mon.pth
+2026-01-11 05:20:55,927 - INFO - Detected .pth checkpoint file format. Extracting codebook from checkpoint...
+2026-01-11 05:20:56,149 - INFO - Found codebook at: aurora_vq.softvq.embedding
+2026-01-11 05:20:56,150 - INFO - Detected AuroraSmall codebook (e_dim=256). Loading directly without projection.
+2026-01-11 05:20:56,150 - INFO - Successfully loaded AuroraSmall codebook to VQDConv D layer. shape=(64, 256)
+2026-01-11 05:20:56,151 - INFO - Codebook statistics: mean=-0.0013, std=0.0643, min=-0.8963, max=0.3697
+2026-01-11 05:20:56,151 - INFO - Codebook is frozen and only used for retrieval (original RD approach)
+2026-01-11 05:20:56,186 - INFO - Total parameters: 123,190,417
+2026-01-11 05:20:56,186 - INFO - Trainable parameters: 8,650,752 (7.02%)
+2026-01-11 05:20:56,186 - INFO - Frozen parameters: 114,539,665
+2026-01-11 05:20:56,186 - INFO - Module-wise parameter statistics:
+2026-01-11 05:20:56,186 - INFO -   encoder: 1,743,616 total, 0 trainable (0.0%), 1,743,616 frozen
+2026-01-11 05:20:56,187 - INFO -   backbone: 117,267,456 total, 8,650,752 trainable (7.38%), 108,616,704 frozen
+2026-01-11 05:20:56,187 - INFO -   decoder: 2,437,264 total, 0 trainable (0.0%), 2,437,264 frozen
+2026-01-11 05:20:56,187 - INFO -   mr_proj_layers: 787,456 total, 0 trainable (0.0%), 787,456 frozen
+2026-01-11 05:20:56,187 - INFO -   aurora_vq: 16,384 total, 0 trainable (0.0%), 16,384 frozen
+2026-01-11 05:20:56,187 - INFO -   pre_vq_norm: 512 total, 0 trainable (0.0%), 512 frozen
+2026-01-11 05:20:56,187 - INFO -   vq_dconv: 937,729 total, 0 trainable (0.0%), 937,729 frozen
+2026-01-11 05:20:56,187 - INFO - Meaningful Module-wise parameter statistics:
+2026-01-11 05:20:56,188 - INFO -   other: 122,270,736 total, 8,650,752 trainable (7.08%), 113,619,984 frozen
+2026-01-11 05:20:56,188 - INFO -   is_vqdconv: 542,016 total, 0 trainable (0.0%), 542,016 frozen
+2026-01-11 05:20:56,188 - INFO -   lambda_rd: 377,665 total, 0 trainable (0.0%), 377,665 frozen
+2026-01-11 05:20:56,190 - INFO - Stage 2 training: 1 parameter group(s), 8,650,752 trainable params
+2026-01-11 05:20:56,190 - INFO - Learning rate strategy: VQDConv=1.00e-04 (base), Lambda=5.00e-05 (50.0% of base)
+2026-01-11 05:20:56,190 - INFO - Architecture flow:
+2026-01-11 05:20:56,191 - INFO -     1. Encoder output X (B, L, D)
+2026-01-11 05:20:56,191 - INFO -     2. X → VQDConv (inside: Lambda Generator generates lambda_rd from x_compressed)
+2026-01-11 05:20:56,191 - INFO -     3. VQDConv outputs: Z_VQ (prior) + lambda_rd
+2026-01-11 05:20:56,191 - INFO -     4. X and Z_VQ both passed to Backbone
+2026-01-11 05:20:56,191 - INFO -     5. RD fusion: F = sigmoid(lambda_rd) * X + (1 - sigmoid(lambda_rd)) * Z_VQ
+2026-01-11 05:20:56,191 - INFO - Performed at Backbone's last decoder layer (before final concatenation)
+2026-01-11 05:20:56,191 - WARNING - lambda_generator/lambda_rd parameters not found in optimizer groups!
+2026-01-11 05:20:56,192 - INFO - Codebook projection: Using AuroraSmall 256-dim codebook directly
+2026-01-11 05:20:56,192 - WARNING - VQDConv core parameters not found in optimizer groups!
+2026-01-11 05:20:56,936 - INFO - Using scheduler: cosine_warmup
+2026-01-11 05:20:56,936 - INFO - Warmup ratio: 0.1
+2026-01-11 05:20:56,937 - INFO - Stage 2 training: RD-module alignment with weighted mixing
+2026-01-11 05:20:56,937 - INFO - RD mixing: F = sigmoid(lambda_rd)·X + (1-sigmoid(lambda_rd))·Z_VQ
+2026-01-11 05:20:56,937 - INFO -   - lambda_rd: Dynamic generation using conv generator (init=0.8000)
+2026-01-11 05:20:56,938 - INFO - Loss configuration: SmoothL1Loss (reconstruction loss only, no VQ loss)
+2026-01-11 05:20:56,938 - INFO - Training focus: Minimize reconstruction loss to improve RMSE via RD-module weighted mixing
+2026-01-11 05:20:56,938 - INFO - Training Epoch 1 start
+In dataset Hrrr, # train hour = 744
+Use years : ['202301']
+In dataset Hrrr, # val hour = 744
+Use years : ['202401']
+
+Training Epoch 1:   0%|                                                     | 0/244 [00:00<?, ?it/s]
+Training Epoch 1:   0%|▏                                            | 1/244 [00:10<42:59, 10.61s/it]
+Training Epoch 1:   1%|▎                                            | 2/244 [00:11<20:37,  5.11s/it]
+Training Epoch 1:   1%|▌                                            | 3/244 [00:12<12:55,  3.22s/it]
+Training Epoch 1:   2%|▋                                            | 4/244 [00:13<09:20,  2.34s/it]
+Training Epoch 1:   2%|▉                                            | 5/244 [00:14<07:21,  1.85s/it]
+Training Epoch 1:   2%|█                                            | 6/244 [00:15<06:07,  1.55s/it]
+Training Epoch 1:   3%|█▎                                           | 7/244 [00:16<05:20,  1.35s/it]
+Training Epoch 1:   3%|█▍                                           | 8/244 [00:17<04:48,  1.22s/it]
+Training Epoch 1:   4%|█▋                                           | 9/244 [00:18<04:30,  1.15s/it]
+Training Epoch 1:   4%|█▊                                          | 10/244 [00:19<04:18,  1.10s/it]
+Training Epoch 1:   5%|█▉                                          | 11/244 [00:20<04:23,  1.13s/it]
+Training Epoch 1:   5%|██▏                                         | 12/244 [00:21<04:11,  1.08s/it]
+Training Epoch 1:   5%|██▎                                         | 13/244 [00:22<04:06,  1.07s/it]
+Training Epoch 1:   6%|██▌                                         | 14/244 [00:23<03:58,  1.04s/it]
+Training Epoch 1:   6%|██▋                                         | 15/244 [00:25<04:07,  1.08s/it]
+Training Epoch 1:   7%|██▉                                         | 16/244 [00:26<04:11,  1.10s/it]
+Training Epoch 1:   7%|███                                         | 17/244 [00:27<04:12,  1.11s/it]
+Training Epoch 1:   7%|███▏                                        | 18/244 [00:28<04:09,  1.10s/it]
+Training Epoch 1:   8%|███▍                                        | 19/244 [00:29<04:18,  1.15s/it]
+Training Epoch 1:   8%|███▌                                        | 20/244 [00:30<04:22,  1.17s/it]
+Training Epoch 1:   9%|███▊                                        | 21/244 [00:32<04:21,  1.17s/it]
+Training Epoch 1:   9%|███▉                                        | 22/244 [00:33<04:07,  1.11s/it]
+Training Epoch 1:   9%|████▏                                       | 23/244 [00:34<04:01,  1.09s/it]
+Training Epoch 1:  10%|████▎                                       | 24/244 [00:35<03:57,  1.08s/it]
+Training Epoch 1:  10%|████▌                                       | 25/244 [00:36<03:50,  1.05s/it]
+Training Epoch 1:  11%|████▋                                       | 26/244 [00:37<03:49,  1.05s/it]
+Training Epoch 1:  11%|████▊                                       | 27/244 [00:38<03:44,  1.04s/it]
+Training Epoch 1:  11%|█████                                       | 28/244 [00:39<03:45,  1.04s/it]
+Training Epoch 1:  12%|█████▏                                      | 29/244 [00:40<03:38,  1.02s/it]
+Training Epoch 1:  12%|█████▍                                      | 30/244 [00:41<03:38,  1.02s/it]
+Training Epoch 1:  13%|█████▌                                      | 31/244 [00:42<03:43,  1.05s/it]
+Training Epoch 1:  13%|█████▊                                      | 32/244 [00:43<03:37,  1.03s/it]
+Training Epoch 1:  14%|█████▉                                      | 33/244 [00:44<03:36,  1.03s/it]
+Training Epoch 1:  14%|██████▏                                     | 34/244 [00:45<03:31,  1.01s/it]
+Training Epoch 1:  14%|██████▎                                     | 35/244 [00:46<03:29,  1.00s/it]
+Training Epoch 1:  15%|██████▍                                     | 36/244 [00:47<03:27,  1.00it/s]
+Training Epoch 1:  15%|██████▋                                     | 37/244 [00:48<03:28,  1.01s/it]
+Training Epoch 1:  16%|██████▊                                     | 38/244 [00:49<03:26,  1.00s/it]
+Training Epoch 1:  16%|███████                                     | 39/244 [00:50<03:25,  1.00s/it]
+Training Epoch 1:  16%|███████▏                                    | 40/244 [00:51<03:25,  1.01s/it]
+Training Epoch 1:  17%|███████▍                                    | 41/244 [00:52<03:31,  1.04s/it]
+Training Epoch 1:  17%|███████▌                                    | 42/244 [00:53<03:26,  1.02s/it]
+Training Epoch 1:  18%|███████▊                                    | 43/244 [00:54<03:21,  1.00s/it]
+Training Epoch 1:  18%|███████▉                                    | 44/244 [00:55<03:18,  1.01it/s]
+Training Epoch 1:  18%|████████                                    | 45/244 [00:56<03:18,  1.00it/s]
+Training Epoch 1:  19%|████████▎                                   | 46/244 [00:57<03:15,  1.01it/s]
+Training Epoch 1:  19%|████████▍                                   | 47/244 [00:58<03:13,  1.02it/s]
+Training Epoch 1:  20%|████████▋                                   | 48/244 [00:59<03:10,  1.03it/s]
+Training Epoch 1:  20%|████████▊                                   | 49/244 [01:00<03:08,  1.03it/s]
+Training Epoch 1:  20%|█████████                                   | 50/244 [01:01<03:07,  1.03it/s]
+Training Epoch 1:  21%|█████████▏                                  | 51/244 [01:02<03:14,  1.01s/it]
+Training Epoch 1:  21%|█████████▍                                  | 52/244 [01:03<03:12,  1.00s/it]mae loss: 0.08869191259145737
+div_loss: 0.0001800015161279589
+total loss: 0.08887191116809845
+percentage of divergence loss to mae_loss: 0.20254039072873276
+mae loss: 0.11549434810876846
+div_loss: 0.00017545718583278358
+total loss: 0.11566980183124542
+percentage of divergence loss to mae_loss: 0.15168797996971067
+mae loss: 0.10339857637882233
+div_loss: 0.00017912151815835387
+total loss: 0.10357769578695297
+percentage of divergence loss to mae_loss: 0.17293444963941423
+mae loss: 0.09057903289794922
+div_loss: 0.00017328101966995746
+total loss: 0.09075231105089188
+percentage of divergence loss to mae_loss: 0.19093840990207436
+mae loss: 0.12041150033473969
+div_loss: 0.00018048421770799905
+total loss: 0.12059198319911957
+percentage of divergence loss to mae_loss: 0.14966518745278976
+mae loss: 0.10309925675392151
+div_loss: 0.00017261358152609318
+total loss: 0.10327187180519104
+percentage of divergence loss to mae_loss: 0.16714481737263973
+mae loss: 0.09058117866516113
+div_loss: 0.0001783723128028214
+total loss: 0.09075955301523209
+percentage of divergence loss to mae_loss: 0.1965328242338141
+mae loss: 0.08845437318086624
+div_loss: 0.00017111370107159019
+total loss: 0.0886254832148552
+percentage of divergence loss to mae_loss: 0.19307505568884561
+mae loss: 0.08076713234186172
+div_loss: 0.00017311838746536523
+total loss: 0.08094025403261185
+percentage of divergence loss to mae_loss: 0.2138841662093297
+mae loss: 0.06737392395734787
+div_loss: 0.00016894964210223407
+total loss: 0.06754287332296371
+percentage of divergence loss to mae_loss: 0.2501368890458401
+mae loss: 0.11337137222290039
+div_loss: 0.00017739225586410612
+total loss: 0.11354876309633255
+percentage of divergence loss to mae_loss: 0.15622561710655536
+mae loss: 0.06997879594564438
+div_loss: 0.00016218982636928558
+total loss: 0.07014098763465881
+percentage of divergence loss to mae_loss: 0.23123402141709024
+mae loss: 0.09993374347686768
+div_loss: 0.00017576952814124525
+total loss: 0.1001095101237297
+percentage of divergence loss to mae_loss: 0.17557725327394372
+mae loss: 0.08177028596401215
+div_loss: 0.00016996392514556646
+total loss: 0.08194024860858917
+percentage of divergence loss to mae_loss: 0.20742422439727679
+mae loss: 0.108544260263443
+div_loss: 0.00017038015357684344
+total loss: 0.10871464014053345
+percentage of divergence loss to mae_loss: 0.1567223635718208
+mae loss: 0.09721222519874573
+div_loss: 0.00017692822439130396
+total loss: 0.09738915413618088
+percentage of divergence loss to mae_loss: 0.1816713842117391
+mae loss: 0.10576581954956055
+div_loss: 0.00018275374895893037
+total loss: 0.10594857484102249
+percentage of divergence loss to mae_loss: 0.17249288084634953
+mae loss: 0.12724661827087402
+div_loss: 0.00018125328642781824
+total loss: 0.127427875995636
+percentage of divergence loss to mae_loss: 0.14223990238527212
+mae loss: 0.06272856146097183
+div_loss: 0.0001668147015152499
+total loss: 0.06289537250995636
+percentage of divergence loss to mae_loss: 0.2652257151173452
+mae loss: 0.0911431685090065
+div_loss: 0.0001697275583865121
+total loss: 0.09131289273500443
+percentage of divergence loss to mae_loss: 0.18587469228367542
+mae loss: 0.09725484997034073
+div_loss: 0.0001690158824203536
+total loss: 0.09742386639118195
+percentage of divergence loss to mae_loss: 0.17348509013357286
+mae loss: 0.08373711258172989
+div_loss: 0.00016560278891120106
+total loss: 0.08390271663665771
+percentage of divergence loss to mae_loss: 0.19737476395233666
+mae loss: 0.12344764173030853
+div_loss: 0.00017962406855076551
+total loss: 0.12362726777791977
+percentage of divergence loss to mae_loss: 0.14529486235466813
+mae loss: 0.08772961795330048
+div_loss: 0.00016518804477527738
+total loss: 0.08789480477571487
+percentage of divergence loss to mae_loss: 0.18793834879865212
+mae loss: 0.09288211911916733
+div_loss: 0.0001782498584361747
+total loss: 0.09306036680936813
+percentage of divergence loss to mae_loss: 0.1915421833671848
+mae loss: 0.08649986237287521
+div_loss: 0.00016816020070109516
+total loss: 0.08666802197694778
+percentage of divergence loss to mae_loss: 0.19402796656167243
+mae loss: 0.10444048047065735
+div_loss: 0.00017647766799200326
+total loss: 0.10461695492267609
+percentage of divergence loss to mae_loss: 0.16868935644555938
+mae loss: 0.0949932262301445
+div_loss: 0.00017580334679223597
+total loss: 0.09516903012990952
+percentage of divergence loss to mae_loss: 0.184727475474172
+mae loss: 0.0789702981710434
+div_loss: 0.00015742435061838478
+total loss: 0.0791277214884758
+percentage of divergence loss to mae_loss: 0.19894968243375
+mae loss: 0.09036508202552795
+div_loss: 0.00017854230827651918
+total loss: 0.09054362773895264
+percentage of divergence loss to mae_loss: 0.19718925863151468
+mae loss: 0.07615996152162552
+div_loss: 0.0001606420992175117
+total loss: 0.0763206034898758
+percentage of divergence loss to mae_loss: 0.2104832664731503
+mae loss: 0.10870466381311417
+div_loss: 0.0001834258291637525
+total loss: 0.10888808965682983
+percentage of divergence loss to mae_loss: 0.1684535285188993
+mae loss: 0.08796145766973495
+div_loss: 0.0001750064839143306
+total loss: 0.0881364643573761
+percentage of divergence loss to mae_loss: 0.19856308644820783
+mae loss: 0.07662633806467056
+div_loss: 0.00016823281475808471
+total loss: 0.0767945721745491
+percentage of divergence loss to mae_loss: 0.2190686268499581
+mae loss: 0.08832293003797531
+div_loss: 0.0001730854419292882
+total loss: 0.08849601447582245
+percentage of divergence loss to mae_loss: 0.19558557857605666
+mae loss: 0.06773213297128677
+div_loss: 0.00015728407015558332
+total loss: 0.06788941472768784
+percentage of divergence loss to mae_loss: 0.2316768686053159
+mae loss: 0.06882946938276291
+div_loss: 0.00015873466327320784
+total loss: 0.06898820400238037
+percentage of divergence loss to mae_loss: 0.23008957193280588
+mae loss: 0.09638448804616928
+div_loss: 0.00016321851580869406
+total loss: 0.09654770791530609
+percentage of divergence loss to mae_loss: 0.1690547806187933
+mae loss: 0.08423296362161636
+div_loss: 0.00016381697787437588
+total loss: 0.08439677953720093
+percentage of divergence loss to mae_loss: 0.19410335177797589
+mae loss: 0.09409976005554199
+div_loss: 0.00017093715723603964
+total loss: 0.09427069872617722
+percentage of divergence loss to mae_loss: 0.1813258621669403
+mae loss: 0.08180318772792816
+div_loss: 0.00016517391486559063
+total loss: 0.08196835964918137
+percentage of divergence loss to mae_loss: 0.2015093574795482
+mae loss: 0.06632018834352493
+div_loss: 0.0001638225803617388
+total loss: 0.0664840117096901
+percentage of divergence loss to mae_loss: 0.24640898788883034
+mae loss: 0.10355586558580399
+div_loss: 0.0001696676918072626
+total loss: 0.10372553020715714
+percentage of divergence loss to mae_loss: 0.1635737040518453
+mae loss: 0.07833278924226761
+div_loss: 0.00016323837917298079
+total loss: 0.07849602401256561
+percentage of divergence loss to mae_loss: 0.20795751278669816
+mae loss: 0.06754017621278763
+div_loss: 0.00015184989024419338
+total loss: 0.06769202649593353
+percentage of divergence loss to mae_loss: 0.2243246333500083
+mae loss: 0.0865669772028923
+div_loss: 0.00017136325186584145
+total loss: 0.08673834055662155
+percentage of divergence loss to mae_loss: 0.19756344283988
+mae loss: 0.07006338238716125
+div_loss: 0.00015987061487976462
+total loss: 0.07022324949502945
+percentage of divergence loss to mae_loss: 0.22766051988391767
+mae loss: 0.06804347783327103
+div_loss: 0.00015694634930696338
+total loss: 0.06820042431354523
+percentage of divergence loss to mae_loss: 0.23012518013878752
+mae loss: 0.07139614969491959
+div_loss: 0.00015823270950932056
+total loss: 0.07155438512563705
+percentage of divergence loss to mae_loss: 0.22113628568185087
+mae loss: 0.08895466476678848
+div_loss: 0.00016960740322247148
+total loss: 0.08912426978349686
+percentage of divergence loss to mae_loss: 0.19030439591200746
+mae loss: 0.08153218030929565
+div_loss: 0.00015721256204415113
+total loss: 0.08168939501047134
+percentage of divergence loss to mae_loss: 0.19245161752513756
+mae loss: 0.08233629912137985
+div_loss: 0.00014989775081630796
+total loss: 0.08248619735240936
+percentage of divergence loss to mae_loss: 0.18172464682290213
+
+Training Epoch 1:  22%|█████████▌                                  | 53/244 [01:04<03:10,  1.00it/s]
+Training Epoch 1:  22%|█████████▋                                  | 54/244 [01:05<03:07,  1.02it/s]
+Training Epoch 1:  23%|█████████▉                                  | 55/244 [01:06<03:05,  1.02it/s]
+Training Epoch 1:  23%|██████████                                  | 56/244 [01:07<03:05,  1.01it/s]
+Training Epoch 1:  23%|██████████▎                                 | 57/244 [01:08<03:05,  1.01it/s]
+Training Epoch 1:  24%|██████████▍                                 | 58/244 [01:09<03:02,  1.02it/s]
+Training Epoch 1:  24%|██████████▋                                 | 59/244 [01:10<03:01,  1.02it/s]
+Training Epoch 1:  25%|██████████▊                                 | 60/244 [01:11<03:01,  1.01it/s]
+Training Epoch 1:  25%|███████████                                 | 61/244 [01:12<03:05,  1.02s/it]
+Training Epoch 1:  25%|███████████▏                                | 62/244 [01:13<03:05,  1.02s/it]
+Training Epoch 1:  26%|███████████▎                                | 63/244 [01:14<03:01,  1.00s/it]
+Training Epoch 1:  26%|███████████▌                                | 64/244 [01:15<02:58,  1.01it/s]
+Training Epoch 1:  27%|███████████▋                                | 65/244 [01:16<02:56,  1.01it/s]
+Training Epoch 1:  27%|███████████▉                                | 66/244 [01:17<02:55,  1.02it/s]
+Training Epoch 1:  27%|████████████                                | 67/244 [01:18<02:53,  1.02it/s]
+Training Epoch 1:  28%|████████████▎                               | 68/244 [01:18<02:51,  1.02it/s]
+Training Epoch 1:  28%|████████████▍                               | 69/244 [01:19<02:51,  1.02it/s]
+Training Epoch 1:  29%|████████████▌                               | 70/244 [01:20<02:51,  1.02it/s]
+Training Epoch 1:  29%|████████████▊                               | 71/244 [01:22<03:03,  1.06s/it]
+Training Epoch 1:  30%|████████████▉                               | 72/244 [01:23<02:59,  1.04s/it]
+Training Epoch 1:  30%|█████████████▏                              | 73/244 [01:24<02:55,  1.03s/it]
+Training Epoch 1:  30%|█████████████▎                              | 74/244 [01:25<02:51,  1.01s/it]
+Training Epoch 1:  31%|█████████████▌                              | 75/244 [01:26<02:52,  1.02s/it]
+Training Epoch 1:  31%|█████████████▋                              | 76/244 [01:27<02:49,  1.01s/it]
+Training Epoch 1:  32%|█████████████▉                              | 77/244 [01:28<02:46,  1.00it/s]
+Training Epoch 1:  32%|██████████████                              | 78/244 [01:29<02:44,  1.01it/s]
+Training Epoch 1:  32%|██████████████▏                             | 79/244 [01:30<02:46,  1.01s/it]
+Training Epoch 1:  33%|██████████████▍                             | 80/244 [01:31<02:43,  1.00it/s]
+Training Epoch 1:  33%|██████████████▌                             | 81/244 [01:32<02:47,  1.03s/it]
+Training Epoch 1:  34%|██████████████▊                             | 82/244 [01:33<02:45,  1.02s/it]
+Training Epoch 1:  34%|██████████████▉                             | 83/244 [01:34<02:43,  1.02s/it]
+Training Epoch 1:  34%|███████████████▏                            | 84/244 [01:35<02:41,  1.01s/it]
+Training Epoch 1:  35%|███████████████▎                            | 85/244 [01:36<02:38,  1.01it/s]
+Training Epoch 1:  35%|███████████████▌                            | 86/244 [01:37<02:36,  1.01it/s]
+Training Epoch 1:  36%|███████████████▋                            | 87/244 [01:38<02:37,  1.00s/it]
+Training Epoch 1:  36%|███████████████▊                            | 88/244 [01:39<02:35,  1.01it/s]
+Training Epoch 1:  36%|████████████████                            | 89/244 [01:40<02:34,  1.00it/s]
+Training Epoch 1:  37%|████████████████▏                           | 90/244 [01:41<02:32,  1.01it/s]
+Training Epoch 1:  37%|████████████████▍                           | 91/244 [01:42<02:36,  1.02s/it]
+Training Epoch 1:  38%|████████████████▌                           | 92/244 [01:43<02:33,  1.01s/it]
+Training Epoch 1:  38%|████████████████▊                           | 93/244 [01:44<02:30,  1.00it/s]
+Training Epoch 1:  39%|████████████████▉                           | 94/244 [01:45<02:30,  1.00s/it]
+Training Epoch 1:  39%|█████████████████▏                          | 95/244 [01:46<02:27,  1.01it/s]
+Training Epoch 1:  39%|█████████████████▎                          | 96/244 [01:47<02:24,  1.02it/s]
+Training Epoch 1:  40%|█████████████████▍                          | 97/244 [01:48<02:22,  1.03it/s]
+Training Epoch 1:  40%|█████████████████▋                          | 98/244 [01:49<02:22,  1.03it/s]
+Training Epoch 1:  41%|█████████████████▊                          | 99/244 [01:50<02:20,  1.03it/s]
+Training Epoch 1:  41%|█████████████████▌                         | 100/244 [01:51<02:21,  1.02it/s]
+Training Epoch 1:  41%|█████████████████▊                         | 101/244 [01:52<02:27,  1.03s/it]
+Training Epoch 1:  42%|█████████████████▉                         | 102/244 [01:53<02:23,  1.01s/it]
+Training Epoch 1:  42%|██████████████████▏                        | 103/244 [01:54<02:21,  1.01s/it]
+Training Epoch 1:  43%|██████████████████▎                        | 104/244 [01:55<02:20,  1.00s/it]mae loss: 0.06975412368774414
+div_loss: 0.0001611153711564839
+total loss: 0.06991524249315262
+percentage of divergence loss to mae_loss: 0.23044384230271855
+mae loss: 0.06393543630838394
+div_loss: 0.00015323935076594353
+total loss: 0.06408867239952087
+percentage of divergence loss to mae_loss: 0.23910520381927763
+mae loss: 0.08402428776025772
+div_loss: 0.00016257487004622817
+total loss: 0.0841868594288826
+percentage of divergence loss to mae_loss: 0.19311193118394487
+mae loss: 0.07899117469787598
+div_loss: 0.00015392969362437725
+total loss: 0.07914510369300842
+percentage of divergence loss to mae_loss: 0.19449048196518468
+mae loss: 0.07510688155889511
+div_loss: 0.0001561917451908812
+total loss: 0.07526307553052902
+percentage of divergence loss to mae_loss: 0.20752772071814285
+mae loss: 0.10471997410058975
+div_loss: 0.00016201483958866447
+total loss: 0.10488198697566986
+percentage of divergence loss to mae_loss: 0.1544734651396794
+mae loss: 0.07234789431095123
+div_loss: 0.00015469128265976906
+total loss: 0.07250258326530457
+percentage of divergence loss to mae_loss: 0.2133596841559646
+mae loss: 0.09278366714715958
+div_loss: 0.00015084042388480157
+total loss: 0.0929345041513443
+percentage of divergence loss to mae_loss: 0.1623083108499263
+mae loss: 0.06798266619443893
+div_loss: 0.00015031322254799306
+total loss: 0.06813298165798187
+percentage of divergence loss to mae_loss: 0.22061741448883687
+mae loss: 0.0862799659371376
+div_loss: 0.00016187122673727572
+total loss: 0.08644183725118637
+percentage of divergence loss to mae_loss: 0.18726028030489844
+mae loss: 0.09226856380701065
+div_loss: 0.00014810827269684523
+total loss: 0.0924166738986969
+percentage of divergence loss to mae_loss: 0.16026141869073868
+mae loss: 0.0920637995004654
+div_loss: 0.00014637294225394726
+total loss: 0.09221017360687256
+percentage of divergence loss to mae_loss: 0.1587383870222297
+mae loss: 0.0810081884264946
+div_loss: 0.00016846517974045128
+total loss: 0.08117665350437164
+percentage of divergence loss to mae_loss: 0.2075291016171033
+mae loss: 0.07152684777975082
+div_loss: 0.00014903226110618562
+total loss: 0.07167588174343109
+percentage of divergence loss to mae_loss: 0.20792525669883935
+mae loss: 0.061448533087968826
+div_loss: 0.0001416055456502363
+total loss: 0.06159013882279396
+percentage of divergence loss to mae_loss: 0.22991593842264466
+mae loss: 0.06148548424243927
+div_loss: 0.00014248395746108145
+total loss: 0.06162796914577484
+percentage of divergence loss to mae_loss: 0.23120015057457077
+mae loss: 0.0661112368106842
+div_loss: 0.0001501871010987088
+total loss: 0.066261425614357
+percentage of divergence loss to mae_loss: 0.22665842110431061
+mae loss: 0.09878931194543839
+div_loss: 0.00015256616461556405
+total loss: 0.0989418774843216
+percentage of divergence loss to mae_loss: 0.15419776589517398
+mae loss: 0.05726797133684158
+div_loss: 0.0001398178283125162
+total loss: 0.057407788932323456
+percentage of divergence loss to mae_loss: 0.24355201778863805
+mae loss: 0.08283160626888275
+div_loss: 0.0001415619917679578
+total loss: 0.0829731673002243
+percentage of divergence loss to mae_loss: 0.1706117729069445
+mae loss: 0.06266331672668457
+div_loss: 0.00014744186773896217
+total loss: 0.0628107562661171
+percentage of divergence loss to mae_loss: 0.23473983837143964
+mae loss: 0.08798108249902725
+div_loss: 0.00014991605712566525
+total loss: 0.08813099563121796
+percentage of divergence loss to mae_loss: 0.17010593838402258
+mae loss: 0.0825275406241417
+div_loss: 0.00015104844351299107
+total loss: 0.08267858624458313
+percentage of divergence loss to mae_loss: 0.1826935490480612
+mae loss: 0.07550356537103653
+div_loss: 0.00014725163055118173
+total loss: 0.07565081864595413
+percentage of divergence loss to mae_loss: 0.19464644690802282
+mae loss: 0.08988699316978455
+div_loss: 0.00014922702393960208
+total loss: 0.09003622084856033
+percentage of divergence loss to mae_loss: 0.16574110122924846
+mae loss: 0.09099821001291275
+div_loss: 0.00014879131049383432
+total loss: 0.09114699810743332
+percentage of divergence loss to mae_loss: 0.16324323738940552
+mae loss: 0.06032901257276535
+div_loss: 0.00014412002929020673
+total loss: 0.060473132878541946
+percentage of divergence loss to mae_loss: 0.23832075903801195
+mae loss: 0.07142550498247147
+div_loss: 0.00014423838001675904
+total loss: 0.07156974077224731
+percentage of divergence loss to mae_loss: 0.20153542329538593
+mae loss: 0.0632309541106224
+div_loss: 0.00014206203923095018
+total loss: 0.06337301433086395
+percentage of divergence loss to mae_loss: 0.22416803229409124
+mae loss: 0.05921485647559166
+div_loss: 0.0001329809456365183
+total loss: 0.059347838163375854
+percentage of divergence loss to mae_loss: 0.22407041225400887
+mae loss: 0.05604797601699829
+div_loss: 0.00014034875493962318
+total loss: 0.056188326328992844
+percentage of divergence loss to mae_loss: 0.24978276469360514
+mae loss: 0.08895315229892731
+div_loss: 0.0001412764104316011
+total loss: 0.08909443020820618
+percentage of divergence loss to mae_loss: 0.15856929563548477
+mae loss: 0.06537488102912903
+div_loss: 0.00013669543841388077
+total loss: 0.06551157683134079
+percentage of divergence loss to mae_loss: 0.20865844637780961
+mae loss: 0.06904345750808716
+div_loss: 0.0001327788777416572
+total loss: 0.06917623430490494
+percentage of divergence loss to mae_loss: 0.19194291085058746
+mae loss: 0.0664084404706955
+div_loss: 0.0001389135723002255
+total loss: 0.06654735654592514
+percentage of divergence loss to mae_loss: 0.2087439374159957
+mae loss: 0.054421331733465195
+div_loss: 0.00013276450044941157
+total loss: 0.05455409735441208
+percentage of divergence loss to mae_loss: 0.24336302292182313
+mae loss: 0.05624798312783241
+div_loss: 0.0001332769461441785
+total loss: 0.056381259113550186
+percentage of divergence loss to mae_loss: 0.23638518940444853
+mae loss: 0.09742658585309982
+div_loss: 0.00013913963630329818
+total loss: 0.09756572544574738
+percentage of divergence loss to mae_loss: 0.14261118406859843
+mae loss: 0.07098540663719177
+div_loss: 0.00013772642705589533
+total loss: 0.07112313061952591
+percentage of divergence loss to mae_loss: 0.19364505731990989
+mae loss: 0.08905843645334244
+div_loss: 0.00014116489910520613
+total loss: 0.08919960260391235
+percentage of divergence loss to mae_loss: 0.15825731840089446
+mae loss: 0.0733126848936081
+div_loss: 0.0001325170451309532
+total loss: 0.07344520092010498
+percentage of divergence loss to mae_loss: 0.18042982178659656
+mae loss: 0.06698590517044067
+div_loss: 0.00013190314348321408
+total loss: 0.06711781024932861
+percentage of divergence loss to mae_loss: 0.19652480167815595
+mae loss: 0.06044132262468338
+div_loss: 0.0001312083622906357
+total loss: 0.06057253107428551
+percentage of divergence loss to mae_loss: 0.21661363651738966
+mae loss: 0.06830242276191711
+div_loss: 0.00012210146815050393
+total loss: 0.0684245228767395
+percentage of divergence loss to mae_loss: 0.17844694126761912
+mae loss: 0.07157813012599945
+div_loss: 0.00014067093434277922
+total loss: 0.07171880453824997
+percentage of divergence loss to mae_loss: 0.19614233010221863
+mae loss: 0.07484421879053116
+div_loss: 0.00014048776938579977
+total loss: 0.07498470693826675
+percentage of divergence loss to mae_loss: 0.1873552289821713
+mae loss: 0.10288742184638977
+div_loss: 0.00013029953697696328
+total loss: 0.10301772505044937
+percentage of divergence loss to mae_loss: 0.12648263870431384
+mae loss: 0.05720384418964386
+div_loss: 0.00012731700553558767
+total loss: 0.057331159710884094
+percentage of divergence loss to mae_loss: 0.2220729637733406
+mae loss: 0.06892114132642746
+div_loss: 0.00013055519957561046
+total loss: 0.06905169785022736
+percentage of divergence loss to mae_loss: 0.18906877548294868
+mae loss: 0.0999443307518959
+div_loss: 0.00013034943549428135
+total loss: 0.10007467865943909
+percentage of divergence loss to mae_loss: 0.130252164923626
+mae loss: 0.0640634149312973
+div_loss: 0.00013018824392929673
+total loss: 0.06419360637664795
+percentage of divergence loss to mae_loss: 0.2028056239206028
+mae loss: 0.06519732624292374
+div_loss: 0.00013034748553764075
+total loss: 0.06532767415046692
+percentage of divergence loss to mae_loss: 0.19952874066420304
+
+Training Epoch 1:  43%|██████████████████▌                        | 105/244 [01:56<02:18,  1.00it/s]
+Training Epoch 1:  43%|██████████████████▋                        | 106/244 [01:57<02:17,  1.01it/s]
+Training Epoch 1:  44%|██████████████████▊                        | 107/244 [01:58<02:15,  1.01it/s]
+Training Epoch 1:  44%|███████████████████                        | 108/244 [01:59<02:15,  1.01it/s]
+Training Epoch 1:  45%|███████████████████▏                       | 109/244 [02:00<02:13,  1.01it/s]
+Training Epoch 1:  45%|███████████████████▍                       | 110/244 [02:01<02:12,  1.01it/s]
+Training Epoch 1:  45%|███████████████████▌                       | 111/244 [02:02<02:15,  1.02s/it]
+Training Epoch 1:  46%|███████████████████▋                       | 112/244 [02:03<02:13,  1.01s/it]
+Training Epoch 1:  46%|███████████████████▉                       | 113/244 [02:04<02:10,  1.01it/s]
+Training Epoch 1:  47%|████████████████████                       | 114/244 [02:05<02:08,  1.01it/s]
+Training Epoch 1:  47%|████████████████████▎                      | 115/244 [02:06<02:09,  1.00s/it]
+Training Epoch 1:  48%|████████████████████▍                      | 116/244 [02:07<02:07,  1.00it/s]
+Training Epoch 1:  48%|████████████████████▌                      | 117/244 [02:08<02:05,  1.01it/s]
+Training Epoch 1:  48%|████████████████████▊                      | 118/244 [02:09<02:03,  1.02it/s]
+Training Epoch 1:  49%|████████████████████▉                      | 119/244 [02:10<02:02,  1.02it/s]
+Training Epoch 1:  49%|█████████████████████▏                     | 120/244 [02:11<02:03,  1.01it/s]
+Training Epoch 1:  50%|█████████████████████▎                     | 121/244 [02:12<02:05,  1.02s/it]
+Training Epoch 1:  50%|█████████████████████▌                     | 122/244 [02:13<02:02,  1.00s/it]
+Training Epoch 1:  50%|█████████████████████▋                     | 123/244 [02:14<02:02,  1.01s/it]
+Training Epoch 1:  51%|█████████████████████▊                     | 124/244 [02:15<01:59,  1.01it/s]
+Training Epoch 1:  51%|██████████████████████                     | 125/244 [02:16<01:56,  1.02it/s]
+Training Epoch 1:  52%|██████████████████████▏                    | 126/244 [02:17<01:55,  1.02it/s]
+Training Epoch 1:  52%|██████████████████████▍                    | 127/244 [02:17<01:53,  1.03it/s]
+Training Epoch 1:  52%|██████████████████████▌                    | 128/244 [02:18<01:53,  1.02it/s]
+Training Epoch 1:  53%|██████████████████████▋                    | 129/244 [02:19<01:52,  1.02it/s]
+Training Epoch 1:  53%|██████████████████████▉                    | 130/244 [02:20<01:51,  1.02it/s]
+Training Epoch 1:  54%|███████████████████████                    | 131/244 [02:22<01:54,  1.01s/it]
+Training Epoch 1:  54%|███████████████████████▎                   | 132/244 [02:22<01:52,  1.00s/it]
+Training Epoch 1:  55%|███████████████████████▍                   | 133/244 [02:23<01:49,  1.01it/s]
+Training Epoch 1:  55%|███████████████████████▌                   | 134/244 [02:24<01:48,  1.01it/s]
+Training Epoch 1:  55%|███████████████████████▊                   | 135/244 [02:25<01:46,  1.02it/s]
+Training Epoch 1:  56%|███████████████████████▉                   | 136/244 [02:26<01:45,  1.02it/s]
+Training Epoch 1:  56%|████████████████████████▏                  | 137/244 [02:27<01:44,  1.02it/s]
+Training Epoch 1:  57%|████████████████████████▎                  | 138/244 [02:28<01:45,  1.01it/s]
+Training Epoch 1:  57%|████████████████████████▍                  | 139/244 [02:29<01:43,  1.02it/s]
+Training Epoch 1:  57%|████████████████████████▋                  | 140/244 [02:30<01:41,  1.03it/s]
+Training Epoch 1:  58%|████████████████████████▊                  | 141/244 [02:31<01:43,  1.01s/it]
+Training Epoch 1:  58%|█████████████████████████                  | 142/244 [02:32<01:41,  1.00it/s]
+Training Epoch 1:  59%|█████████████████████████▏                 | 143/244 [02:33<01:39,  1.01it/s]
+Training Epoch 1:  59%|█████████████████████████▍                 | 144/244 [02:34<01:37,  1.02it/s]
+Training Epoch 1:  59%|█████████████████████████▌                 | 145/244 [02:35<01:37,  1.02it/s]
+Training Epoch 1:  60%|█████████████████████████▋                 | 146/244 [02:36<01:35,  1.02it/s]
+Training Epoch 1:  60%|█████████████████████████▉                 | 147/244 [02:37<01:35,  1.01it/s]
+Training Epoch 1:  61%|██████████████████████████                 | 148/244 [02:38<01:35,  1.01it/s]
+Training Epoch 1:  61%|██████████████████████████▎                | 149/244 [02:39<01:34,  1.01it/s]
+Training Epoch 1:  61%|██████████████████████████▍                | 150/244 [02:40<01:32,  1.01it/s]
+Training Epoch 1:  62%|██████████████████████████▌                | 151/244 [02:41<01:35,  1.02s/it]
+Training Epoch 1:  62%|██████████████████████████▊                | 152/244 [02:42<01:34,  1.03s/it]
+Training Epoch 1:  63%|██████████████████████████▉                | 153/244 [02:43<01:31,  1.01s/it]
+Training Epoch 1:  63%|███████████████████████████▏               | 154/244 [02:44<01:29,  1.01it/s]
+Training Epoch 1:  64%|███████████████████████████▎               | 155/244 [02:45<01:27,  1.01it/s]
+Training Epoch 1:  64%|███████████████████████████▍               | 156/244 [02:46<01:26,  1.01it/s]mae loss: 0.061099980026483536
+div_loss: 0.00012512746616266668
+total loss: 0.06122510880231857
+percentage of divergence loss to mae_loss: 0.20437279510057507
+mae loss: 0.07484374940395355
+div_loss: 0.00012608178076334298
+total loss: 0.0749698281288147
+percentage of divergence loss to mae_loss: 0.16817669709300476
+mae loss: 0.0508897490799427
+div_loss: 0.00012217862240504473
+total loss: 0.05101192742586136
+percentage of divergence loss to mae_loss: 0.2395099118389795
+mae loss: 0.052588511258363724
+div_loss: 0.0001319169532507658
+total loss: 0.05272042751312256
+percentage of divergence loss to mae_loss: 0.250219809423834
+mae loss: 0.08293920010328293
+div_loss: 0.0001266446488443762
+total loss: 0.08306584507226944
+percentage of divergence loss to mae_loss: 0.1524629632482425
+mae loss: 0.0696735680103302
+div_loss: 0.000130188898765482
+total loss: 0.06980375945568085
+percentage of divergence loss to mae_loss: 0.1865070016008813
+mae loss: 0.052358437329530716
+div_loss: 0.00011890143650816754
+total loss: 0.052477337419986725
+percentage of divergence loss to mae_loss: 0.2265767326504684
+mae loss: 0.054205212742090225
+div_loss: 0.0001267116895178333
+total loss: 0.05433192476630211
+percentage of divergence loss to mae_loss: 0.2332177445633635
+mae loss: 0.0788399949669838
+div_loss: 0.00012789270840585232
+total loss: 0.07896788418292999
+percentage of divergence loss to mae_loss: 0.1619553439086546
+mae loss: 0.04478523135185242
+div_loss: 0.00011908774467883632
+total loss: 0.04490431770682335
+percentage of divergence loss to mae_loss: 0.2652033273422626
+mae loss: 0.04605056345462799
+div_loss: 0.00012847637117374688
+total loss: 0.046179041266441345
+percentage of divergence loss to mae_loss: 0.27821359571427834
+mae loss: 0.04948621988296509
+div_loss: 0.00013405266508925706
+total loss: 0.04962027072906494
+percentage of divergence loss to mae_loss: 0.27015706105516285
+mae loss: 0.0680222138762474
+div_loss: 0.00012796331429854035
+total loss: 0.06815017759799957
+percentage of divergence loss to mae_loss: 0.1877666629914938
+mae loss: 0.0715816393494606
+div_loss: 0.00012240972137078643
+total loss: 0.07170405238866806
+percentage of divergence loss to mae_loss: 0.17071520687181102
+mae loss: 0.05775023251771927
+div_loss: 0.00012713235628325492
+total loss: 0.05787736549973488
+percentage of divergence loss to mae_loss: 0.21965816029383248
+mae loss: 0.05058353394269943
+div_loss: 0.00012347850133664906
+total loss: 0.05070701241493225
+percentage of divergence loss to mae_loss: 0.24351365906993763
+mae loss: 0.0650242418050766
+div_loss: 0.00011440958041930571
+total loss: 0.06513865292072296
+percentage of divergence loss to mae_loss: 0.17564007741846913
+mae loss: 0.048220444470644
+div_loss: 0.00012070414231857285
+total loss: 0.04834114760160446
+percentage of divergence loss to mae_loss: 0.24969233935722002
+mae loss: 0.07498754560947418
+div_loss: 0.00011969016486546025
+total loss: 0.07510723918676376
+percentage of divergence loss to mae_loss: 0.15935902605584443
+mae loss: 0.06339384615421295
+div_loss: 0.00012458990386221558
+total loss: 0.06351843476295471
+percentage of divergence loss to mae_loss: 0.19614762915234651
+mae loss: 0.05206403136253357
+div_loss: 0.00012613862054422498
+total loss: 0.05219016969203949
+percentage of divergence loss to mae_loss: 0.2416903820940532
+mae loss: 0.06094415858387947
+div_loss: 0.00012749050802085549
+total loss: 0.06107164919376373
+percentage of divergence loss to mae_loss: 0.2087556332666943
+mae loss: 0.06409446150064468
+div_loss: 0.00012906469055451453
+total loss: 0.0642235279083252
+percentage of divergence loss to mae_loss: 0.20096169543776196
+mae loss: 0.04429198056459427
+div_loss: 0.00011211046512471512
+total loss: 0.04440408945083618
+percentage of divergence loss to mae_loss: 0.25247779317452923
+mae loss: 0.04880711808800697
+div_loss: 0.00012227777915541083
+total loss: 0.04892939701676369
+percentage of divergence loss to mae_loss: 0.24990657275730838
+mae loss: 0.07379090785980225
+div_loss: 0.00012005204189335927
+total loss: 0.07391095906496048
+percentage of divergence loss to mae_loss: 0.16242793140844689
+mae loss: 0.04916592314839363
+div_loss: 0.00012455304386094213
+total loss: 0.04929047450423241
+percentage of divergence loss to mae_loss: 0.2526919148450218
+mae loss: 0.05988611280918121
+div_loss: 0.00011098392133135349
+total loss: 0.05999709665775299
+percentage of divergence loss to mae_loss: 0.18498215332726745
+mae loss: 0.062193579971790314
+div_loss: 0.00012172147398814559
+total loss: 0.06231530010700226
+percentage of divergence loss to mae_loss: 0.19533160199683924
+mae loss: 0.052046291530132294
+div_loss: 0.00012889060599263757
+total loss: 0.05217518284916878
+percentage of divergence loss to mae_loss: 0.24703431584560512
+mae loss: 0.07043177634477615
+div_loss: 0.00011765585077228025
+total loss: 0.07054943591356277
+percentage of divergence loss to mae_loss: 0.1667707888074857
+mae loss: 0.04596785083413124
+div_loss: 0.00012550034443847835
+total loss: 0.046093352138996124
+percentage of divergence loss to mae_loss: 0.27227428384906277
+mae loss: 0.05677701532840729
+div_loss: 0.00011870465823449194
+total loss: 0.056895721703767776
+percentage of divergence loss to mae_loss: 0.208635473247949
+mae loss: 0.04937718063592911
+div_loss: 0.000120467426313553
+total loss: 0.04949764907360077
+percentage of divergence loss to mae_loss: 0.24338009697071347
+mae loss: 0.049999769777059555
+div_loss: 0.00011835982149932534
+total loss: 0.05011812970042229
+percentage of divergence loss to mae_loss: 0.2361616888076493
+mae loss: 0.05851105973124504
+div_loss: 0.00011404297401895747
+total loss: 0.058625102043151855
+percentage of divergence loss to mae_loss: 0.19452925461010623
+mae loss: 0.059299588203430176
+div_loss: 0.0001094058170565404
+total loss: 0.059408992528915405
+percentage of divergence loss to mae_loss: 0.1841569977866409
+mae loss: 0.047329921275377274
+div_loss: 0.00011415033804951236
+total loss: 0.047444071620702744
+percentage of divergence loss to mae_loss: 0.24059979287212271
+mae loss: 0.0516335666179657
+div_loss: 0.00010739714343799278
+total loss: 0.05174096301198006
+percentage of divergence loss to mae_loss: 0.2075669589163351
+mae loss: 0.06830315291881561
+div_loss: 0.00012358020467218012
+total loss: 0.06842673569917679
+percentage of divergence loss to mae_loss: 0.18060222135317622
+mae loss: 0.06216508150100708
+div_loss: 0.00011510637705214322
+total loss: 0.062280189245939255
+percentage of divergence loss to mae_loss: 0.1848202108018615
+mae loss: 0.06212402135133743
+div_loss: 0.00011662521137623116
+total loss: 0.06224064528942108
+percentage of divergence loss to mae_loss: 0.18737789564025248
+mae loss: 0.06689105182886124
+div_loss: 0.00011623088357737288
+total loss: 0.06700728088617325
+percentage of divergence loss to mae_loss: 0.1734600808154219
+mae loss: 0.06589590758085251
+div_loss: 0.00011103855649707839
+total loss: 0.06600694358348846
+percentage of divergence loss to mae_loss: 0.16822253912822366
+mae loss: 0.06793586164712906
+div_loss: 0.00011310774425510317
+total loss: 0.06804896891117096
+percentage of divergence loss to mae_loss: 0.16621522128094338
+mae loss: 0.06758000701665878
+div_loss: 0.00010458924225531518
+total loss: 0.0676845982670784
+percentage of divergence loss to mae_loss: 0.15452443381966133
+mae loss: 0.05232779309153557
+div_loss: 0.00010632497287588194
+total loss: 0.05243411660194397
+percentage of divergence loss to mae_loss: 0.20277822869230908
+mae loss: 0.06255529820919037
+div_loss: 0.00011620643635978922
+total loss: 0.06267150491476059
+percentage of divergence loss to mae_loss: 0.1854214870344049
+mae loss: 0.05169416218996048
+div_loss: 0.0001170774339698255
+total loss: 0.05181124061346054
+percentage of divergence loss to mae_loss: 0.22596917692684787
+mae loss: 0.05095665901899338
+div_loss: 0.00011338818148942664
+total loss: 0.05107004567980766
+percentage of divergence loss to mae_loss: 0.22202482880147226
+mae loss: 0.049372512847185135
+div_loss: 0.00011947232997044921
+total loss: 0.04949198663234711
+percentage of divergence loss to mae_loss: 0.24139732126324498
+mae loss: 0.047186195850372314
+div_loss: 0.00011559438280528411
+total loss: 0.04730179160833359
+percentage of divergence loss to mae_loss: 0.2443763309483584
+
+Training Epoch 1:  64%|███████████████████████████▋               | 157/244 [02:47<01:25,  1.02it/s]
+Training Epoch 1:  65%|███████████████████████████▊               | 158/244 [02:48<01:24,  1.02it/s]
+Training Epoch 1:  65%|████████████████████████████               | 159/244 [02:49<01:22,  1.03it/s]
+Training Epoch 1:  66%|████████████████████████████▏              | 160/244 [02:50<01:22,  1.02it/s]
+Training Epoch 1:  66%|████████████████████████████▎              | 161/244 [02:51<01:24,  1.02s/it]
+Training Epoch 1:  66%|████████████████████████████▌              | 162/244 [02:52<01:22,  1.00s/it]
+Training Epoch 1:  67%|████████████████████████████▋              | 163/244 [02:53<01:20,  1.00it/s]
+Training Epoch 1:  67%|████████████████████████████▉              | 164/244 [02:54<01:19,  1.01it/s]
+Training Epoch 1:  68%|█████████████████████████████              | 165/244 [02:55<01:17,  1.02it/s]
+Training Epoch 1:  68%|█████████████████████████████▎             | 166/244 [02:56<01:16,  1.02it/s]
+Training Epoch 1:  68%|█████████████████████████████▍             | 167/244 [02:57<01:15,  1.02it/s]
+Training Epoch 1:  69%|█████████████████████████████▌             | 168/244 [02:58<01:14,  1.02it/s]
+Training Epoch 1:  69%|█████████████████████████████▊             | 169/244 [02:59<01:13,  1.03it/s]
+Training Epoch 1:  70%|█████████████████████████████▉             | 170/244 [03:00<01:13,  1.01it/s]
+Training Epoch 1:  70%|██████████████████████████████▏            | 171/244 [03:01<01:16,  1.05s/it]
+Training Epoch 1:  70%|██████████████████████████████▎            | 172/244 [03:02<01:13,  1.03s/it]
+Training Epoch 1:  71%|██████████████████████████████▍            | 173/244 [03:03<01:11,  1.01s/it]
+Training Epoch 1:  71%|██████████████████████████████▋            | 174/244 [03:04<01:10,  1.00s/it]
+Training Epoch 1:  72%|██████████████████████████████▊            | 175/244 [03:05<01:08,  1.01it/s]
+Training Epoch 1:  72%|███████████████████████████████            | 176/244 [03:06<01:07,  1.01it/s]
+Training Epoch 1:  73%|███████████████████████████████▏           | 177/244 [03:07<01:06,  1.01it/s]
+Training Epoch 1:  73%|███████████████████████████████▎           | 178/244 [03:08<01:06,  1.00s/it]
+Training Epoch 1:  73%|███████████████████████████████▌           | 179/244 [03:09<01:04,  1.01it/s]
+Training Epoch 1:  74%|███████████████████████████████▋           | 180/244 [03:10<01:02,  1.02it/s]
+Training Epoch 1:  74%|███████████████████████████████▉           | 181/244 [03:11<01:04,  1.03s/it]
+Training Epoch 1:  75%|████████████████████████████████           | 182/244 [03:12<01:03,  1.02s/it]
+Training Epoch 1:  75%|████████████████████████████████▎          | 183/244 [03:13<01:00,  1.00it/s]
+Training Epoch 1:  75%|████████████████████████████████▍          | 184/244 [03:14<00:59,  1.01it/s]
+Training Epoch 1:  76%|████████████████████████████████▌          | 185/244 [03:15<00:57,  1.02it/s]
+Training Epoch 1:  76%|████████████████████████████████▊          | 186/244 [03:16<00:57,  1.01it/s]
+Training Epoch 1:  77%|████████████████████████████████▉          | 187/244 [03:17<00:56,  1.01it/s]
+Training Epoch 1:  77%|█████████████████████████████████▏         | 188/244 [03:18<00:54,  1.02it/s]
+Training Epoch 1:  77%|█████████████████████████████████▎         | 189/244 [03:19<00:54,  1.01it/s]
+Training Epoch 1:  78%|█████████████████████████████████▍         | 190/244 [03:20<00:53,  1.01it/s]
+Training Epoch 1:  78%|█████████████████████████████████▋         | 191/244 [03:21<00:54,  1.03s/it]
+Training Epoch 1:  79%|█████████████████████████████████▊         | 192/244 [03:22<00:52,  1.02s/it]
+Training Epoch 1:  79%|██████████████████████████████████         | 193/244 [03:23<00:51,  1.01s/it]
+Training Epoch 1:  80%|██████████████████████████████████▏        | 194/244 [03:24<00:49,  1.00it/s]
+Training Epoch 1:  80%|██████████████████████████████████▎        | 195/244 [03:25<00:48,  1.01it/s]
+Training Epoch 1:  80%|██████████████████████████████████▌        | 196/244 [03:26<00:47,  1.01it/s]
+Training Epoch 1:  81%|██████████████████████████████████▋        | 197/244 [03:27<00:46,  1.01it/s]
+Training Epoch 1:  81%|██████████████████████████████████▉        | 198/244 [03:28<00:45,  1.02it/s]
+Training Epoch 1:  82%|███████████████████████████████████        | 199/244 [03:29<00:44,  1.02it/s]
+Training Epoch 1:  82%|███████████████████████████████████▏       | 200/244 [03:30<00:43,  1.01it/s]
+Training Epoch 1:  82%|███████████████████████████████████▍       | 201/244 [03:31<00:44,  1.03s/it]
+Training Epoch 1:  83%|███████████████████████████████████▌       | 202/244 [03:32<00:43,  1.03s/it]
+Training Epoch 1:  83%|███████████████████████████████████▊       | 203/244 [03:33<00:41,  1.02s/it]
+Training Epoch 1:  84%|███████████████████████████████████▉       | 204/244 [03:34<00:40,  1.01s/it]
+Training Epoch 1:  84%|████████████████████████████████████▏      | 205/244 [03:35<00:38,  1.00it/s]
+Training Epoch 1:  84%|████████████████████████████████████▎      | 206/244 [03:36<00:37,  1.01it/s]
+Training Epoch 1:  85%|████████████████████████████████████▍      | 207/244 [03:37<00:37,  1.00s/it]
+Training Epoch 1:  85%|████████████████████████████████████▋      | 208/244 [03:38<00:35,  1.01it/s]mae loss: 0.049958813935518265
+div_loss: 0.00010979284706991166
+total loss: 0.050068605691194534
+percentage of divergence loss to mae_loss: 0.2192848104200767
+mae loss: 0.05778951197862625
+div_loss: 0.00011313813593005762
+total loss: 0.05790264904499054
+percentage of divergence loss to mae_loss: 0.19539371306164063
+mae loss: 0.05172305554151535
+div_loss: 0.00011421884846640751
+total loss: 0.05183727294206619
+percentage of divergence loss to mae_loss: 0.2203411599102822
+mae loss: 0.0662103220820427
+div_loss: 0.00010794052650453523
+total loss: 0.06631826609373093
+percentage of divergence loss to mae_loss: 0.16276138213863656
+mae loss: 0.04953200742602348
+div_loss: 0.00010749729699455202
+total loss: 0.0496395044028759
+percentage of divergence loss to mae_loss: 0.21655594327070696
+mae loss: 0.04496371001005173
+div_loss: 0.00011044443817809224
+total loss: 0.04507415369153023
+percentage of divergence loss to mae_loss: 0.24502831253123578
+mae loss: 0.04997125640511513
+div_loss: 0.00010963803651975468
+total loss: 0.05008089542388916
+percentage of divergence loss to mae_loss: 0.21892187747796554
+mae loss: 0.0566561222076416
+div_loss: 0.00011409071157686412
+total loss: 0.056770212948322296
+percentage of divergence loss to mae_loss: 0.20096932114861088
+mae loss: 0.06507997214794159
+div_loss: 0.00010409411333967
+total loss: 0.06518406420946121
+percentage of divergence loss to mae_loss: 0.15969257916348387
+mae loss: 0.038361191749572754
+div_loss: 0.0001156647558673285
+total loss: 0.0384768582880497
+percentage of divergence loss to mae_loss: 0.3006086281822342
+mae loss: 0.055521804839372635
+div_loss: 0.0001116381463361904
+total loss: 0.05563344433903694
+percentage of divergence loss to mae_loss: 0.20066732819175107
+mae loss: 0.04394490271806717
+div_loss: 0.00010132348688784987
+total loss: 0.044046226888895035
+percentage of divergence loss to mae_loss: 0.23003897051939223
+mae loss: 0.040640611201524734
+div_loss: 0.00010742527956608683
+total loss: 0.04074803739786148
+percentage of divergence loss to mae_loss: 0.26363301505098913
+mae loss: 0.03829330950975418
+div_loss: 0.00010702227154979482
+total loss: 0.03840033337473869
+percentage of divergence loss to mae_loss: 0.2787014125773149
+mae loss: 0.04870430752635002
+div_loss: 0.00010376903810538352
+total loss: 0.04880807548761368
+percentage of divergence loss to mae_loss: 0.21260628916154994
+mae loss: 0.04155507683753967
+div_loss: 0.0001079534413293004
+total loss: 0.0416630320250988
+percentage of divergence loss to mae_loss: 0.25911086179293596
+mae loss: 0.043780889362096786
+div_loss: 0.00010801992902997881
+total loss: 0.04388890787959099
+percentage of divergence loss to mae_loss: 0.24612125078694366
+mae loss: 0.04067657142877579
+div_loss: 0.00010373577970312908
+total loss: 0.04078030586242676
+percentage of divergence loss to mae_loss: 0.254377149727822
+mae loss: 0.040846459567546844
+div_loss: 9.997221786761656e-05
+total loss: 0.04094643145799637
+percentage of divergence loss to mae_loss: 0.24415367666452198
+mae loss: 0.04512612149119377
+div_loss: 0.00010729912901297212
+total loss: 0.04523342102766037
+percentage of divergence loss to mae_loss: 0.23721205819776128
+mae loss: 0.03786967694759369
+div_loss: 0.00010870949336094782
+total loss: 0.037978384643793106
+percentage of divergence loss to mae_loss: 0.2862404348698766
+mae loss: 0.041211534291505814
+div_loss: 0.00010391345858806744
+total loss: 0.04131544753909111
+percentage of divergence loss to mae_loss: 0.251512363480387
+mae loss: 0.0743495523929596
+div_loss: 0.00010554308391874656
+total loss: 0.07445509731769562
+percentage of divergence loss to mae_loss: 0.14175400707408964
+mae loss: 0.03870425000786781
+div_loss: 9.970954124582931e-05
+total loss: 0.038803961127996445
+percentage of divergence loss to mae_loss: 0.256957120735518
+mae loss: 0.048691876232624054
+div_loss: 9.560837497701868e-05
+total loss: 0.04878748580813408
+percentage of divergence loss to mae_loss: 0.1959690551651227
+mae loss: 0.055942144244909286
+div_loss: 0.0001077603519661352
+total loss: 0.056049905717372894
+percentage of divergence loss to mae_loss: 0.19225786482051915
+mae loss: 0.04256976395845413
+div_loss: 9.968149242922664e-05
+total loss: 0.042669445276260376
+percentage of divergence loss to mae_loss: 0.2336132841283633
+mae loss: 0.05229438841342926
+div_loss: 0.0001033286316669546
+total loss: 0.0523977167904377
+percentage of divergence loss to mae_loss: 0.1972006377304813
+mae loss: 0.06295924633741379
+div_loss: 0.0001067138509824872
+total loss: 0.06306596100330353
+percentage of divergence loss to mae_loss: 0.1692099022750122
+mae loss: 0.03277716040611267
+div_loss: 0.0001017188624246046
+total loss: 0.03287887945771217
+percentage of divergence loss to mae_loss: 0.3093744802204477
+mae loss: 0.04936322197318077
+div_loss: 0.00010034004662884399
+total loss: 0.04946356266736984
+percentage of divergence loss to mae_loss: 0.2028564891364697
+mae loss: 0.05839086323976517
+div_loss: 0.00011111045023426414
+total loss: 0.05850197374820709
+percentage of divergence loss to mae_loss: 0.18992598559577545
+mae loss: 0.056078433990478516
+div_loss: 0.00010619076056173071
+total loss: 0.05618462339043617
+percentage of divergence loss to mae_loss: 0.18900324350987222
+mae loss: 0.0735400915145874
+div_loss: 0.00010234353976557031
+total loss: 0.07364243268966675
+percentage of divergence loss to mae_loss: 0.13897359990381036
+mae loss: 0.04477401450276375
+div_loss: 0.00010326333722332492
+total loss: 0.04487727954983711
+percentage of divergence loss to mae_loss: 0.230101597643968
+mae loss: 0.052439261227846146
+div_loss: 0.00010315635881852359
+total loss: 0.052542418241500854
+percentage of divergence loss to mae_loss: 0.1963296747104135
+mae loss: 0.055318739265203476
+div_loss: 0.00010700378334149718
+total loss: 0.055425744503736496
+percentage of divergence loss to mae_loss: 0.1930579089186318
+mae loss: 0.04716982692480087
+div_loss: 0.00010142617247765884
+total loss: 0.0472712516784668
+percentage of divergence loss to mae_loss: 0.2145620623027863
+mae loss: 0.05308413505554199
+div_loss: 0.00010549773287493736
+total loss: 0.053189631551504135
+percentage of divergence loss to mae_loss: 0.198342665285776
+mae loss: 0.05132044106721878
+div_loss: 9.89682666840963e-05
+total loss: 0.05141941085457802
+percentage of divergence loss to mae_loss: 0.19247257998344972
+mae loss: 0.046977698802948
+div_loss: 0.00011094643559772521
+total loss: 0.04708864539861679
+percentage of divergence loss to mae_loss: 0.23561186493800523
+mae loss: 0.041570235043764114
+div_loss: 0.00010098328493768349
+total loss: 0.04167121648788452
+percentage of divergence loss to mae_loss: 0.2423334220805465
+mae loss: 0.0359790101647377
+div_loss: 0.00010229071631329134
+total loss: 0.03608129918575287
+percentage of divergence loss to mae_loss: 0.28350064610113057
+mae loss: 0.0511762835085392
+div_loss: 9.494579717284068e-05
+total loss: 0.0512712299823761
+percentage of divergence loss to mae_loss: 0.1851833810218269
+mae loss: 0.04655627906322479
+div_loss: 9.867400513030589e-05
+total loss: 0.04665495455265045
+percentage of divergence loss to mae_loss: 0.21149737702338034
+mae loss: 0.0487348809838295
+div_loss: 0.0001065321484929882
+total loss: 0.048841413110494614
+percentage of divergence loss to mae_loss: 0.21811848124045677
+mae loss: 0.07498345524072647
+div_loss: 0.0001068177298293449
+total loss: 0.07509027421474457
+percentage of divergence loss to mae_loss: 0.1422524167695347
+mae loss: 0.044330794364213943
+div_loss: 0.0001042187141138129
+total loss: 0.044435013085603714
+percentage of divergence loss to mae_loss: 0.23454187784987557
+mae loss: 0.04062190279364586
+div_loss: 0.0001041402283590287
+total loss: 0.04072604328393936
+percentage of divergence loss to mae_loss: 0.25570917271037036
+mae loss: 0.045458946377038956
+div_loss: 0.0001034681627061218
+total loss: 0.045562416315078735
+percentage of divergence loss to mae_loss: 0.227091034835831
+mae loss: 0.05469198897480965
+div_loss: 0.00010135523916687816
+total loss: 0.0547933429479599
+percentage of divergence loss to mae_loss: 0.18497728686337048
+mae loss: 0.0691932812333107
+div_loss: 0.00010796559217851609
+total loss: 0.06930124759674072
+percentage of divergence loss to mae_loss: 0.15579170061520475
+
+Training Epoch 1:  86%|████████████████████████████████████▊      | 209/244 [03:39<00:34,  1.01it/s]
+Training Epoch 1:  86%|█████████████████████████████████████      | 210/244 [03:40<00:33,  1.02it/s]
+Training Epoch 1:  86%|█████████████████████████████████████▏     | 211/244 [03:41<00:33,  1.03s/it]
+Training Epoch 1:  87%|█████████████████████████████████████▎     | 212/244 [03:42<00:32,  1.01s/it]
+Training Epoch 1:  87%|█████████████████████████████████████▌     | 213/244 [03:43<00:31,  1.00s/it]
+Training Epoch 1:  88%|█████████████████████████████████████▋     | 214/244 [03:44<00:30,  1.01s/it]
+Training Epoch 1:  88%|█████████████████████████████████████▉     | 215/244 [03:45<00:28,  1.00it/s]
+Training Epoch 1:  89%|██████████████████████████████████████     | 216/244 [03:46<00:27,  1.00it/s]
+Training Epoch 1:  89%|██████████████████████████████████████▏    | 217/244 [03:47<00:26,  1.01it/s]
+Training Epoch 1:  89%|██████████████████████████████████████▍    | 218/244 [03:48<00:25,  1.01it/s]
+Training Epoch 1:  90%|██████████████████████████████████████▌    | 219/244 [03:49<00:24,  1.01it/s]
+Training Epoch 1:  90%|██████████████████████████████████████▊    | 220/244 [03:50<00:24,  1.00s/it]
+Training Epoch 1:  91%|██████████████████████████████████████▉    | 221/244 [03:51<00:24,  1.05s/it]
+Training Epoch 1:  91%|███████████████████████████████████████    | 222/244 [03:52<00:22,  1.02s/it]
+Training Epoch 1:  91%|███████████████████████████████████████▎   | 223/244 [03:53<00:21,  1.01s/it]
+Training Epoch 1:  92%|███████████████████████████████████████▍   | 224/244 [03:54<00:19,  1.00it/s]
+Training Epoch 1:  92%|███████████████████████████████████████▋   | 225/244 [03:55<00:18,  1.01it/s]
+Training Epoch 1:  93%|███████████████████████████████████████▊   | 226/244 [03:56<00:17,  1.01it/s]
+Training Epoch 1:  93%|████████████████████████████████████████   | 227/244 [03:57<00:16,  1.01it/s]
+Training Epoch 1:  93%|████████████████████████████████████████▏  | 228/244 [03:58<00:15,  1.02it/s]
+Training Epoch 1:  94%|████████████████████████████████████████▎  | 229/244 [03:59<00:14,  1.02it/s]
+Training Epoch 1:  94%|████████████████████████████████████████▌  | 230/244 [04:00<00:13,  1.01it/s]
+Training Epoch 1:  95%|████████████████████████████████████████▋  | 231/244 [04:01<00:13,  1.03s/it]
+Training Epoch 1:  95%|████████████████████████████████████████▉  | 232/244 [04:02<00:12,  1.01s/it]
+Training Epoch 1:  95%|█████████████████████████████████████████  | 233/244 [04:03<00:11,  1.00s/it]
+Training Epoch 1:  96%|█████████████████████████████████████████▏ | 234/244 [04:04<00:09,  1.00it/s]
+Training Epoch 1:  96%|█████████████████████████████████████████▍ | 235/244 [04:05<00:08,  1.01it/s]
+Training Epoch 1:  97%|█████████████████████████████████████████▌ | 236/244 [04:06<00:07,  1.01it/s]
+Training Epoch 1:  97%|█████████████████████████████████████████▊ | 237/244 [04:07<00:06,  1.02it/s]
+Training Epoch 1:  98%|█████████████████████████████████████████▉ | 238/244 [04:08<00:05,  1.01it/s]
+Training Epoch 1:  98%|██████████████████████████████████████████ | 239/244 [04:09<00:04,  1.01it/s]
+Training Epoch 1:  98%|██████████████████████████████████████████▎| 240/244 [04:10<00:03,  1.02it/s]
+Training Epoch 1:  99%|██████████████████████████████████████████▍| 241/244 [04:11<00:03,  1.01s/it]
+Training Epoch 1:  99%|██████████████████████████████████████████▋| 242/244 [04:12<00:01,  1.00it/s]
+Training Epoch 1: 100%|██████████████████████████████████████████▊| 243/244 [04:13<00:00,  1.01it/s]
+Training Epoch 1: 100%|███████████████████████████████████████████| 244/244 [04:14<00:00,  1.02it/s]
+                                                                                                    
+2026-01-11 05:25:11,798 - INFO - [Train Aggregate Epoch 1] Total=0.0658, VQ Loss=0.0000, Reco Loss=0.0656
+mae loss: 0.04523938149213791
+div_loss: 9.576420416124165e-05
+total loss: 0.04533514752984047
+percentage of divergence loss to mae_loss: 0.21123611453609542
+mae loss: 0.04816704988479614
+div_loss: 0.000104154234577436
+total loss: 0.04827120527625084
+percentage of divergence loss to mae_loss: 0.21576887086488244
+mae loss: 0.04370855167508125
+div_loss: 9.977828449336812e-05
+total loss: 0.04380832985043526
+percentage of divergence loss to mae_loss: 0.22776098708628761
+mae loss: 0.043299026787281036
+div_loss: 0.00010396690049674362
+total loss: 0.04340299218893051
+percentage of divergence loss to mae_loss: 0.23953855541613858
+mae loss: 0.046228740364313126
+div_loss: 9.879472781904042e-05
+total loss: 0.046327535063028336
+percentage of divergence loss to mae_loss: 0.21325271824764858
+mae loss: 0.06772735714912415
+div_loss: 0.00010042213398264721
+total loss: 0.06782777607440948
+percentage of divergence loss to mae_loss: 0.14805458736031762
+mae loss: 0.05851035565137863
+div_loss: 0.00010072044096887112
+total loss: 0.058611076325178146
+percentage of divergence loss to mae_loss: 0.17184540411793056
+mae loss: 0.04765104874968529
+div_loss: 0.0001072369486792013
+total loss: 0.04775828495621681
+percentage of divergence loss to mae_loss: 0.22454103780634613
+mae loss: 0.0682089775800705
+div_loss: 0.00010601641406537965
+total loss: 0.06831499189138412
+percentage of divergence loss to mae_loss: 0.15518762592248866
+mae loss: 0.04600032418966293
+div_loss: 9.895603579934686e-05
+total loss: 0.04609927907586098
+percentage of divergence loss to mae_loss: 0.21465853215731379
+mae loss: 0.05841069668531418
+div_loss: 0.00010135344200534746
+total loss: 0.05851205065846443
+percentage of divergence loss to mae_loss: 0.17321806510756008
+mae loss: 0.04978235438466072
+div_loss: 9.430285717826337e-05
+total loss: 0.049876656383275986
+percentage of divergence loss to mae_loss: 0.18907213116612168
+mae loss: 0.03885996341705322
+div_loss: 9.608067921362817e-05
+total loss: 0.038956042379140854
+percentage of divergence loss to mae_loss: 0.24663870697777787
+mae loss: 0.05807514861226082
+div_loss: 9.466477058595046e-05
+total loss: 0.058169811964035034
+percentage of divergence loss to mae_loss: 0.16273865668412227
+mae loss: 0.07130122929811478
+div_loss: 0.00010199692769674584
+total loss: 0.07140322774648666
+percentage of divergence loss to mae_loss: 0.14284638232165142
+mae loss: 0.05147991701960564
+div_loss: 0.00010760936129372567
+total loss: 0.05158752575516701
+percentage of divergence loss to mae_loss: 0.20859570161289917
+mae loss: 0.05073903128504753
+div_loss: 9.645579848438501e-05
+total loss: 0.05083548650145531
+percentage of divergence loss to mae_loss: 0.18974107483288016
+mae loss: 0.06222373992204666
+div_loss: 9.90837870631367e-05
+total loss: 0.06232282519340515
+percentage of divergence loss to mae_loss: 0.1589847487748702
+mae loss: 0.03855341300368309
+div_loss: 0.00010215734073426574
+total loss: 0.03865557163953781
+percentage of divergence loss to mae_loss: 0.264275850547187
+mae loss: 0.04574389010667801
+div_loss: 9.239650535164401e-05
+total loss: 0.04583628475666046
+percentage of divergence loss to mae_loss: 0.20157939466989172
+mae loss: 0.04762076586484909
+div_loss: 0.00010245148587273434
+total loss: 0.04772321879863739
+percentage of divergence loss to mae_loss: 0.21467849078876375
+mae loss: 0.03308485075831413
+div_loss: 9.885209874482825e-05
+total loss: 0.03318370133638382
+percentage of divergence loss to mae_loss: 0.29789352834020116
+mae loss: 0.0513453371822834
+div_loss: 9.977762965718284e-05
+total loss: 0.051445115357637405
+percentage of divergence loss to mae_loss: 0.19394966648154308
+mae loss: 0.053994614630937576
+div_loss: 0.00010076883336296305
+total loss: 0.05409538373351097
+percentage of divergence loss to mae_loss: 0.18627991227380616
+mae loss: 0.047139957547187805
+div_loss: 0.00010294132516719401
+total loss: 0.0472428984940052
+percentage of divergence loss to mae_loss: 0.21789798773726074
+mae loss: 0.05787895247340202
+div_loss: 0.00010269830818288028
+total loss: 0.05798165127635002
+percentage of divergence loss to mae_loss: 0.17712208245571234
+mae loss: 0.047934290021657944
+div_loss: 0.0001037473848555237
+total loss: 0.04803803563117981
+percentage of divergence loss to mae_loss: 0.21596924914262086
+mae loss: 0.04725099354982376
+div_loss: 9.388585021952167e-05
+total loss: 0.0473448783159256
+percentage of divergence loss to mae_loss: 0.19830202032210292
+mae loss: 0.04803980886936188
+div_loss: 9.377011883771047e-05
+total loss: 0.04813357815146446
+percentage of divergence loss to mae_loss: 0.19481227541953997
+mae loss: 0.05469273403286934
+div_loss: 0.00010036506137112156
+total loss: 0.0547931008040905
+percentage of divergence loss to mae_loss: 0.1831709830220613
+mae loss: 0.05653083324432373
+div_loss: 9.563047206029296e-05
+total loss: 0.056626465171575546
+percentage of divergence loss to mae_loss: 0.16887946611277446
+mae loss: 0.053680792450904846
+div_loss: 9.725121344672516e-05
+total loss: 0.05377804487943649
+percentage of divergence loss to mae_loss: 0.18083813508793403
+mae loss: 0.05196809023618698
+div_loss: 9.320451499661431e-05
+total loss: 0.0520612932741642
+percentage of divergence loss to mae_loss: 0.17902842809874592
+mae loss: 0.04791389778256416
+div_loss: 9.455927647650242e-05
+total loss: 0.04800845682621002
+percentage of divergence loss to mae_loss: 0.19696379081461782
+mae loss: 0.04221678525209427
+div_loss: 0.00010414422285975888
+total loss: 0.04232092946767807
+percentage of divergence loss to mae_loss: 0.24608207846497643
+mae loss: 0.0493304505944252
+div_loss: 9.353567293146625e-05
+total loss: 0.04942398518323898
+percentage of divergence loss to mae_loss: 0.18925158014814786
+ c = 11, type = <class 'int'>
+level 1000 total_div mean = 1.8297276938028517e-06 std = 8.262555570293095e-12
+level 1000 horizontal_div mean = 1.5325958884204738e-06 std = 7.883453438661814e-12
+level 1000 vertical_div mean = 2.971323453948571e-07 std = 2.1821012065412898e-14
+level 1000 same_count = 169839.609375, oppo_count = 162043.1875
+level 925 total_div mean = 6.969985406612977e-06 std = 1.497859475341201e-11
+level 925 horizontal_div mean = 4.3596746763796546e-06 std = 1.2867278423311923e-11
+level 925 vertical_div mean = 2.6103118671017e-06 std = 9.285536749226164e-13
+level 925 same_count = 189034.640625, oppo_count = 170018.578125
+level 850 total_div mean = 1.3265166671772022e-05 std = 2.450518954422165e-11
+level 850 horizontal_div mean = 7.858471690269653e-06 std = 2.4205720761116822e-11
+level 850 vertical_div mean = 5.406691798270913e-06 std = 3.5798343456239223e-12
+level 850 same_count = 191505.9375, oppo_count = 167420.96875
+level 700 total_div mean = 1.5360985344159417e-05 std = 4.53947990308734e-11
+level 700 horizontal_div mean = 7.959439244586974e-06 std = 4.5143479232567785e-11
+level 700 vertical_div mean = 7.401549282803899e-06 std = 6.236965804928829e-12
+level 700 same_count = 193690.890625, oppo_count = 165214.484375
+level 600 total_div mean = 1.4723280401085503e-05 std = 7.608341734410828e-11
+level 600 horizontal_div mean = 9.336622497357894e-06 std = 7.731257301024641e-11
+level 600 vertical_div mean = 5.386660632211715e-06 std = 3.1887235907301914e-12
+level 600 same_count = 192854.09375, oppo_count = 166066.53125
+level 500 total_div mean = 1.4281599760579411e-05 std = 1.3365125672848421e-10
+level 500 horizontal_div mean = 1.130560485762544e-05 std = 1.35061323236485e-10
+level 500 vertical_div mean = 2.975994902953971e-06 std = 1.0003785994028291e-12
+level 500 same_count = 189947.5625, oppo_count = 169054.453125
+level 400 total_div mean = 1.4948505850043148e-05 std = 2.363824136430992e-10
+level 400 horizontal_div mean = 1.3279051017889287e-05 std = 2.3835661222548765e-10
+level 400 vertical_div mean = 1.6694539226591587e-06 std = 3.3641232161096823e-13
+level 400 same_count = 185230.15625, oppo_count = 173844.9375
+level 300 total_div mean = 1.589527710166294e-05 std = 2.1459473087404035e-10
+level 300 horizontal_div mean = 1.5172897292359266e-05 std = 2.1488902324229286e-10
+level 300 vertical_div mean = 7.223782745313656e-07 std = 2.652014350311427e-13
+level 300 same_count = 181881.03125, oppo_count = 177201.046875
+level 250 total_div mean = 1.6601907191216014e-05 std = 1.4178611063009328e-10
+level 250 horizontal_div mean = 1.5970554159139283e-05 std = 1.4116827151688938e-10
+level 250 vertical_div mean = 6.313499625321128e-07 std = 4.226069635297064e-13
+level 250 same_count = 195007.125, oppo_count = 164029.796875
+level 200 total_div mean = 1.258197062270483e-05 std = 7.484785014000295e-11
+level 200 horizontal_div mean = 1.1939708201680332e-05 std = 7.515231492671859e-11
+level 200 vertical_div mean = 6.422632168323616e-07 std = 1.4411732983214687e-13
+level 200 same_count = 198758.9375, oppo_count = 160131.46875
+level 150 total_div mean = 9.080078598344699e-06 std = 2.52318027582632e-11
+level 150 horizontal_div mean = 9.096055691770744e-06 std = 2.5843313600226736e-11
+level 150 vertical_div mean = -1.5977132505895497e-08 std = 2.1617588632800305e-13
+level 150 same_count = 165646.234375, oppo_count = 192934.546875
+
+Validating Epoch 1:   0%|                                                   | 0/244 [00:00<?, ?it/s]
+Validating Epoch 1:   0%|▏                                          | 1/244 [00:08<35:28,  8.76s/it]
+Validating Epoch 1:   1%|▎                                          | 2/244 [00:09<15:32,  3.85s/it]
+Validating Epoch 1:   1%|▌                                          | 3/244 [00:09<09:11,  2.29s/it]
+Validating Epoch 1:   2%|▋                                          | 4/244 [00:10<06:12,  1.55s/it]
+Validating Epoch 1:   2%|▉                                          | 5/244 [00:11<05:35,  1.40s/it]
+Validating Epoch 1:   2%|█                                          | 6/244 [00:11<04:15,  1.07s/it]
+Validating Epoch 1:   3%|█▏                                         | 7/244 [00:12<03:25,  1.16it/s]
+Validating Epoch 1:   3%|█▍                                         | 8/244 [00:12<02:51,  1.37it/s]
+Validating Epoch 1:   4%|█▌                                         | 9/244 [00:13<03:27,  1.13it/s]
+Validating Epoch 1:   4%|█▋                                        | 10/244 [00:14<02:54,  1.34it/s]
+Validating Epoch 1:   5%|█▉                                        | 11/244 [00:14<02:40,  1.45it/s]
+Validating Epoch 1:   5%|██                                        | 12/244 [00:15<02:24,  1.60it/s]
+Validating Epoch 1:   5%|██▏                                       | 13/244 [00:16<02:43,  1.41it/s]
+Validating Epoch 1:   6%|██▍                                       | 14/244 [00:16<02:23,  1.61it/s]
+Validating Epoch 1:   6%|██▌                                       | 15/244 [00:16<02:08,  1.78it/s]
+Validating Epoch 1:   7%|██▊                                       | 16/244 [00:17<01:58,  1.92it/s]
+Validating Epoch 1:   7%|██▉                                       | 17/244 [00:18<02:52,  1.32it/s]
+Validating Epoch 1:   7%|███                                       | 18/244 [00:19<02:28,  1.52it/s]
+Validating Epoch 1:   8%|███▎                                      | 19/244 [00:19<02:12,  1.70it/s]
+Validating Epoch 1:   8%|███▍                                      | 20/244 [00:19<02:01,  1.85it/s]
+Validating Epoch 1:   9%|███▌                                      | 21/244 [00:20<02:34,  1.44it/s]
+Validating Epoch 1:   9%|███▊                                      | 22/244 [00:21<02:17,  1.61it/s]
+Validating Epoch 1:   9%|███▉                                      | 23/244 [00:21<02:03,  1.78it/s]
+Validating Epoch 1:  10%|████▏                                     | 24/244 [00:22<01:55,  1.91it/s]
+Validating Epoch 1:  10%|████▎                                     | 25/244 [00:23<02:19,  1.58it/s]
+Validating Epoch 1:  11%|████▍                                     | 26/244 [00:23<02:06,  1.73it/s]
+Validating Epoch 1:  11%|████▋                                     | 27/244 [00:24<01:56,  1.86it/s]
+Validating Epoch 1:  11%|████▊                                     | 28/244 [00:24<01:50,  1.95it/s]
+Validating Epoch 1:  12%|████▉                                     | 29/244 [00:25<02:17,  1.56it/s]
+Validating Epoch 1:  12%|█████▏                                    | 30/244 [00:25<02:04,  1.72it/s]
+Validating Epoch 1:  13%|█████▎                                    | 31/244 [00:26<02:11,  1.62it/s]
+Validating Epoch 1:  13%|█████▌                                    | 32/244 [00:27<02:02,  1.73it/s]
+Validating Epoch 1:  14%|█████▋                                    | 33/244 [00:28<02:25,  1.45it/s]
+Validating Epoch 1:  14%|█████▊                                    | 34/244 [00:28<02:07,  1.65it/s]
+Validating Epoch 1:  14%|██████                                    | 35/244 [00:28<01:54,  1.82it/s]
+Validating Epoch 1:  15%|██████▏                                   | 36/244 [00:29<01:46,  1.96it/s]
+Validating Epoch 1:  15%|██████▎                                   | 37/244 [00:30<02:08,  1.61it/s]
+Validating Epoch 1:  16%|██████▌                                   | 38/244 [00:30<01:55,  1.79it/s]
+Validating Epoch 1:  16%|██████▋                                   | 39/244 [00:31<01:46,  1.93it/s]
+Validating Epoch 1:  16%|██████▉                                   | 40/244 [00:31<01:47,  1.90it/s]
+Validating Epoch 1:  17%|███████                                   | 41/244 [00:32<02:31,  1.34it/s]
+Validating Epoch 1:  17%|███████▏                                  | 42/244 [00:33<02:10,  1.55it/s]
+Validating Epoch 1:  18%|███████▍                                  | 43/244 [00:33<01:56,  1.72it/s]
+Validating Epoch 1:  18%|███████▌                                  | 44/244 [00:34<01:47,  1.86it/s]
+Validating Epoch 1:  18%|███████▋                                  | 45/244 [00:35<02:09,  1.53it/s]
+Validating Epoch 1:  19%|███████▉                                  | 46/244 [00:35<01:55,  1.71it/s]
+Validating Epoch 1:  19%|████████                                  | 47/244 [00:35<01:44,  1.88it/s]
+Validating Epoch 1:  20%|████████▎                                 | 48/244 [00:36<01:38,  2.00it/s]
+Validating Epoch 1:  20%|████████▍                                 | 49/244 [00:37<02:03,  1.57it/s]
+Validating Epoch 1:  20%|████████▌                                 | 50/244 [00:37<01:51,  1.75it/s]
+Validating Epoch 1:  21%|████████▊                                 | 51/244 [00:38<01:49,  1.76it/s]
+Validating Epoch 1:  21%|████████▉                                 | 52/244 [00:38<01:41,  1.90it/s]mae loss: 0.019387556239962578
+div_loss: 7.95479936641641e-05
+total loss: 0.019467104226350784
+percentage of divergence loss to mae_loss: 0.40862776887220587
+mae loss: 0.022242072969675064
+div_loss: 7.809897215338424e-05
+total loss: 0.02232017181813717
+percentage of divergence loss to mae_loss: 0.34990309568281064
+mae loss: 0.03582838550209999
+div_loss: 7.798612932674587e-05
+total loss: 0.03590637072920799
+percentage of divergence loss to mae_loss: 0.21719301545368425
+mae loss: 0.03821489214897156
+div_loss: 7.852903945604339e-05
+total loss: 0.038293421268463135
+percentage of divergence loss to mae_loss: 0.2050718814218792
+mae loss: 0.027802878990769386
+div_loss: 7.980487134773284e-05
+total loss: 0.027882684022188187
+percentage of divergence loss to mae_loss: 0.2862166041268716
+mae loss: 0.03560585528612137
+div_loss: 8.279423491330817e-05
+total loss: 0.035688649863004684
+percentage of divergence loss to mae_loss: 0.23199038134287547
+mae loss: 0.031212426722049713
+div_loss: 8.394001633860171e-05
+total loss: 0.03129636496305466
+percentage of divergence loss to mae_loss: 0.26821011461776106
+mae loss: 0.02891775593161583
+div_loss: 8.591860387241468e-05
+total loss: 0.029003674164414406
+percentage of divergence loss to mae_loss: 0.2962335164343804
+mae loss: 0.030595550313591957
+div_loss: 8.666075154906139e-05
+total loss: 0.030682211741805077
+percentage of divergence loss to mae_loss: 0.2824462339231709
+mae loss: 0.030410289764404297
+div_loss: 8.729986438993365e-05
+total loss: 0.030497590079903603
+percentage of divergence loss to mae_loss: 0.2862516813991146
+mae loss: 0.037142541259527206
+div_loss: 8.7573571363464e-05
+total loss: 0.03723011538386345
+percentage of divergence loss to mae_loss: 0.23522240116779433
+mae loss: 0.03664112836122513
+div_loss: 8.687756053404883e-05
+total loss: 0.03672800585627556
+percentage of divergence loss to mae_loss: 0.2365430915961489
+mae loss: 0.028158796951174736
+div_loss: 8.560411515645683e-05
+total loss: 0.028244400396943092
+percentage of divergence loss to mae_loss: 0.30308349249191996
+mae loss: 0.034690678119659424
+div_loss: 8.542274008505046e-05
+total loss: 0.034776099026203156
+percentage of divergence loss to mae_loss: 0.2456363493233844
+mae loss: 0.032625067979097366
+div_loss: 8.547273318981752e-05
+total loss: 0.032710541039705276
+percentage of divergence loss to mae_loss: 0.2613002734686275
+mae loss: 0.028141042217612267
+div_loss: 8.561062713852152e-05
+total loss: 0.02822665311396122
+percentage of divergence loss to mae_loss: 0.303297124150286
+mae loss: 0.029131054878234863
+div_loss: 8.369042916456237e-05
+total loss: 0.02921474538743496
+percentage of divergence loss to mae_loss: 0.28646639926068634
+mae loss: 0.03315182775259018
+div_loss: 8.243983756983653e-05
+total loss: 0.03323426842689514
+percentage of divergence loss to mae_loss: 0.248056724194721
+mae loss: 0.05572311207652092
+div_loss: 8.19875713204965e-05
+total loss: 0.05580509826540947
+percentage of divergence loss to mae_loss: 0.14691770800324191
+mae loss: 0.05725070461630821
+div_loss: 7.927048136480153e-05
+total loss: 0.05732997506856918
+percentage of divergence loss to mae_loss: 0.13827056661020787
+mae loss: 0.03334242105484009
+div_loss: 7.82710121711716e-05
+total loss: 0.03342069312930107
+percentage of divergence loss to mae_loss: 0.2341992485564242
+mae loss: 0.03648217022418976
+div_loss: 7.895930320955813e-05
+total loss: 0.03656112775206566
+percentage of divergence loss to mae_loss: 0.21596517411883454
+mae loss: 0.03212257847189903
+div_loss: 7.893615838838741e-05
+total loss: 0.03220151364803314
+percentage of divergence loss to mae_loss: 0.24513182594821534
+mae loss: 0.03099999763071537
+div_loss: 8.047641313169152e-05
+total loss: 0.031080473214387894
+percentage of divergence loss to mae_loss: 0.25892917580945024
+mae loss: 0.03359173238277435
+div_loss: 8.089684706646949e-05
+total loss: 0.03367263078689575
+percentage of divergence loss to mae_loss: 0.24024510463242985
+mae loss: 0.039878759533166885
+div_loss: 8.161897858371958e-05
+total loss: 0.03996037691831589
+percentage of divergence loss to mae_loss: 0.2042497715938946
+mae loss: 0.04148662090301514
+div_loss: 8.325762610184029e-05
+total loss: 0.04156987741589546
+percentage of divergence loss to mae_loss: 0.200283549717672
+mae loss: 0.034117747098207474
+div_loss: 8.562746370444074e-05
+total loss: 0.03420337289571762
+percentage of divergence loss to mae_loss: 0.2503480108979591
+mae loss: 0.032550960779190063
+div_loss: 8.641691238153726e-05
+total loss: 0.032637376338243484
+percentage of divergence loss to mae_loss: 0.26477898065683836
+mae loss: 0.033656250685453415
+div_loss: 8.758087642490864e-05
+total loss: 0.033743832260370255
+percentage of divergence loss to mae_loss: 0.2595463246412773
+mae loss: 0.026913901790976524
+div_loss: 8.831184823065996e-05
+total loss: 0.027002213522791862
+percentage of divergence loss to mae_loss: 0.327054106716541
+mae loss: 0.024024643003940582
+div_loss: 8.778782648732886e-05
+total loss: 0.024112431332468987
+percentage of divergence loss to mae_loss: 0.36407704091257165
+mae loss: 0.025714315474033356
+div_loss: 8.6657062638551e-05
+total loss: 0.025800973176956177
+percentage of divergence loss to mae_loss: 0.3358674188148364
+mae loss: 0.024086475372314453
+div_loss: 8.597557462053373e-05
+total loss: 0.024172451347112656
+percentage of divergence loss to mae_loss: 0.3556758616903921
+mae loss: 0.0388396717607975
+div_loss: 8.636953862151131e-05
+total loss: 0.03892604261636734
+percentage of divergence loss to mae_loss: 0.22188111818280562
+mae loss: 0.04595263674855232
+div_loss: 8.527802856406197e-05
+total loss: 0.04603791609406471
+percentage of divergence loss to mae_loss: 0.18523433682319987
+mae loss: 0.029423249885439873
+div_loss: 8.425179112236947e-05
+total loss: 0.029507501050829887
+percentage of divergence loss to mae_loss: 0.2855266902379723
+mae loss: 0.03080139495432377
+div_loss: 8.487259037792683e-05
+total loss: 0.030886268243193626
+percentage of divergence loss to mae_loss: 0.27479069245158844
+mae loss: 0.030185673385858536
+div_loss: 8.500563126290217e-05
+total loss: 0.03027067892253399
+percentage of divergence loss to mae_loss: 0.2808183836260857
+mae loss: 0.03275391831994057
+div_loss: 8.630940283183008e-05
+total loss: 0.03284022957086563
+percentage of divergence loss to mae_loss: 0.2628160763784669
+mae loss: 0.0398939847946167
+div_loss: 8.818694186629727e-05
+total loss: 0.03998217359185219
+percentage of divergence loss to mae_loss: 0.2205656519991413
+mae loss: 0.043052155524492264
+div_loss: 9.075482375919819e-05
+total loss: 0.04314291104674339
+percentage of divergence loss to mae_loss: 0.21035860019012034
+mae loss: 0.054273299872875214
+div_loss: 9.289675654144958e-05
+total loss: 0.05436619743704796
+percentage of divergence loss to mae_loss: 0.17087227159673463
+mae loss: 0.05858630686998367
+div_loss: 9.18891018955037e-05
+total loss: 0.058678194880485535
+percentage of divergence loss to mae_loss: 0.15659837880606486
+mae loss: 0.06466355919837952
+div_loss: 9.133806452155113e-05
+total loss: 0.0647548958659172
+percentage of divergence loss to mae_loss: 0.14105198271135755
+mae loss: 0.0640978142619133
+div_loss: 9.123166091740131e-05
+total loss: 0.06418904662132263
+percentage of divergence loss to mae_loss: 0.1421296400546562
+mae loss: 0.05177991837263107
+div_loss: 8.88691793079488e-05
+total loss: 0.05186878889799118
+percentage of divergence loss to mae_loss: 0.1713345948422378
+mae loss: 0.04861048609018326
+div_loss: 8.743958460399881e-05
+total loss: 0.048697926104068756
+percentage of divergence loss to mae_loss: 0.17955504802635353
+mae loss: 0.04905553534626961
+div_loss: 8.564132440369576e-05
+total loss: 0.04914117604494095
+percentage of divergence loss to mae_loss: 0.17427609857235496
+mae loss: 0.05261204019188881
+div_loss: 8.440551027888432e-05
+total loss: 0.05269644409418106
+percentage of divergence loss to mae_loss: 0.16017306619025684
+mae loss: 0.07123831659555435
+div_loss: 8.76636040629819e-05
+total loss: 0.07132598012685776
+percentage of divergence loss to mae_loss: 0.12290557228525519
+mae loss: 0.06733481585979462
+div_loss: 9.237656195182353e-05
+total loss: 0.06742719560861588
+percentage of divergence loss to mae_loss: 0.1370019338903361
+
+Validating Epoch 1:  22%|█████████                                 | 53/244 [00:39<02:02,  1.56it/s]
+Validating Epoch 1:  22%|█████████▎                                | 54/244 [00:39<01:49,  1.74it/s]
+Validating Epoch 1:  23%|█████████▍                                | 55/244 [00:40<01:40,  1.89it/s]
+Validating Epoch 1:  23%|█████████▋                                | 56/244 [00:40<01:33,  2.00it/s]
+Validating Epoch 1:  23%|█████████▊                                | 57/244 [00:41<02:05,  1.49it/s]
+Validating Epoch 1:  24%|█████████▉                                | 58/244 [00:42<01:50,  1.68it/s]
+Validating Epoch 1:  24%|██████████▏                               | 59/244 [00:42<01:42,  1.81it/s]
+Validating Epoch 1:  25%|██████████▎                               | 60/244 [00:43<01:34,  1.94it/s]
+Validating Epoch 1:  25%|██████████▌                               | 61/244 [00:44<02:09,  1.42it/s]
+Validating Epoch 1:  25%|██████████▋                               | 62/244 [00:44<01:53,  1.61it/s]
+Validating Epoch 1:  26%|██████████▊                               | 63/244 [00:45<01:41,  1.79it/s]
+Validating Epoch 1:  26%|███████████                               | 64/244 [00:45<01:33,  1.94it/s]
+Validating Epoch 1:  27%|███████████▏                              | 65/244 [00:46<01:55,  1.55it/s]
+Validating Epoch 1:  27%|███████████▎                              | 66/244 [00:46<01:42,  1.73it/s]
+Validating Epoch 1:  27%|███████████▌                              | 67/244 [00:47<01:34,  1.88it/s]
+Validating Epoch 1:  28%|███████████▋                              | 68/244 [00:47<01:29,  1.97it/s]
+Validating Epoch 1:  28%|███████████▉                              | 69/244 [00:48<01:53,  1.54it/s]
+Validating Epoch 1:  29%|████████████                              | 70/244 [00:49<01:41,  1.72it/s]
+Validating Epoch 1:  29%|████████████▏                             | 71/244 [00:49<01:40,  1.73it/s]
+Validating Epoch 1:  30%|████████████▍                             | 72/244 [00:50<01:31,  1.88it/s]
+Validating Epoch 1:  30%|████████████▌                             | 73/244 [00:51<02:00,  1.42it/s]
+Validating Epoch 1:  30%|████████████▋                             | 74/244 [00:51<01:45,  1.61it/s]
+Validating Epoch 1:  31%|████████████▉                             | 75/244 [00:52<01:35,  1.76it/s]
+Validating Epoch 1:  31%|█████████████                             | 76/244 [00:52<01:29,  1.89it/s]
+Validating Epoch 1:  32%|█████████████▎                            | 77/244 [00:53<01:46,  1.57it/s]
+Validating Epoch 1:  32%|█████████████▍                            | 78/244 [00:54<01:36,  1.71it/s]
+Validating Epoch 1:  32%|█████████████▌                            | 79/244 [00:54<01:29,  1.84it/s]
+Validating Epoch 1:  33%|█████████████▊                            | 80/244 [00:54<01:23,  1.97it/s]
+Validating Epoch 1:  33%|█████████████▉                            | 81/244 [00:56<01:53,  1.43it/s]
+Validating Epoch 1:  34%|██████████████                            | 82/244 [00:56<01:39,  1.62it/s]
+Validating Epoch 1:  34%|██████████████▎                           | 83/244 [00:56<01:30,  1.78it/s]
+Validating Epoch 1:  34%|██████████████▍                           | 84/244 [00:57<01:25,  1.88it/s]
+Validating Epoch 1:  35%|██████████████▋                           | 85/244 [00:58<01:34,  1.68it/s]
+Validating Epoch 1:  35%|██████████████▊                           | 86/244 [00:58<01:26,  1.82it/s]
+Validating Epoch 1:  36%|██████████████▉                           | 87/244 [00:58<01:21,  1.93it/s]
+Validating Epoch 1:  36%|███████████████▏                          | 88/244 [00:59<01:18,  2.00it/s]
+Validating Epoch 1:  36%|███████████████▎                          | 89/244 [01:00<01:42,  1.52it/s]
+Validating Epoch 1:  37%|███████████████▍                          | 90/244 [01:00<01:30,  1.71it/s]
+Validating Epoch 1:  37%|███████████████▋                          | 91/244 [01:01<01:28,  1.73it/s]
+Validating Epoch 1:  38%|███████████████▊                          | 92/244 [01:01<01:22,  1.84it/s]
+Validating Epoch 1:  38%|████████████████                          | 93/244 [01:02<01:35,  1.58it/s]
+Validating Epoch 1:  39%|████████████████▏                         | 94/244 [01:03<01:25,  1.75it/s]
+Validating Epoch 1:  39%|████████████████▎                         | 95/244 [01:03<01:18,  1.89it/s]
+Validating Epoch 1:  39%|████████████████▌                         | 96/244 [01:04<01:14,  2.00it/s]
+Validating Epoch 1:  40%|████████████████▋                         | 97/244 [01:05<01:38,  1.49it/s]
+Validating Epoch 1:  40%|████████████████▊                         | 98/244 [01:05<01:27,  1.66it/s]
+Validating Epoch 1:  41%|█████████████████                         | 99/244 [01:05<01:19,  1.83it/s]
+Validating Epoch 1:  41%|████████████████▊                        | 100/244 [01:06<01:13,  1.95it/s]
+Validating Epoch 1:  41%|████████████████▉                        | 101/244 [01:07<01:38,  1.46it/s]
+Validating Epoch 1:  42%|█████████████████▏                       | 102/244 [01:07<01:26,  1.65it/s]
+Validating Epoch 1:  42%|█████████████████▎                       | 103/244 [01:08<01:18,  1.80it/s]
+Validating Epoch 1:  43%|█████████████████▍                       | 104/244 [01:08<01:12,  1.94it/s]mae loss: 0.052800145000219345
+div_loss: 9.651461004978046e-05
+total loss: 0.052896659821271896
+percentage of divergence loss to mae_loss: 0.18245879867629752
+mae loss: 0.05607586354017258
+div_loss: 9.999641042668372e-05
+total loss: 0.05617586150765419
+percentage of divergence loss to mae_loss: 0.1780060113774291
+mae loss: 0.05830224230885506
+div_loss: 0.00010301575093762949
+total loss: 0.058405257761478424
+percentage of divergence loss to mae_loss: 0.17638095419137798
+mae loss: 0.0661403089761734
+div_loss: 0.0001049848651746288
+total loss: 0.06624529510736465
+percentage of divergence loss to mae_loss: 0.15847897575892506
+mae loss: 0.08510938286781311
+div_loss: 0.00010491514694876969
+total loss: 0.0852142944931984
+percentage of divergence loss to mae_loss: 0.12311918742358861
+mae loss: 0.09549900889396667
+div_loss: 0.00010495357128093019
+total loss: 0.09560396522283554
+percentage of divergence loss to mae_loss: 0.10977951702766973
+mae loss: 0.08903089165687561
+div_loss: 0.00010806548380060121
+total loss: 0.0891389548778534
+percentage of divergence loss to mae_loss: 0.121232612552708
+mae loss: 0.08435413241386414
+div_loss: 0.000113791880721692
+total loss: 0.08446792513132095
+percentage of divergence loss to mae_loss: 0.13471608370251967
+mae loss: 0.08781228214502335
+div_loss: 0.00011551854549907148
+total loss: 0.08792780339717865
+percentage of divergence loss to mae_loss: 0.13137885974162541
+mae loss: 0.07948953658342361
+div_loss: 0.00011431906023062766
+total loss: 0.07960385829210281
+percentage of divergence loss to mae_loss: 0.14360994891873075
+mae loss: 0.05553404241800308
+div_loss: 0.00011371234722901136
+total loss: 0.055647753179073334
+percentage of divergence loss to mae_loss: 0.2043431059347308
+mae loss: 0.05494314432144165
+div_loss: 0.00011204193287994713
+total loss: 0.05505518615245819
+percentage of divergence loss to mae_loss: 0.20350840803567877
+mae loss: 0.06302336603403091
+div_loss: 0.00010937202750938013
+total loss: 0.06313274055719376
+percentage of divergence loss to mae_loss: 0.17324137451358837
+mae loss: 0.06516069918870926
+div_loss: 0.00010886108793783933
+total loss: 0.06526955962181091
+percentage of divergence loss to mae_loss: 0.16678691961246445
+mae loss: 0.09779886901378632
+div_loss: 0.00011065501166740432
+total loss: 0.09790952503681183
+percentage of divergence loss to mae_loss: 0.11301761664741043
+mae loss: 0.1256086528301239
+div_loss: 0.00010522796947043389
+total loss: 0.12571388483047485
+percentage of divergence loss to mae_loss: 0.08370433354464686
+mae loss: 0.11216293275356293
+div_loss: 0.00010119324724655598
+total loss: 0.11226412653923035
+percentage of divergence loss to mae_loss: 0.0901385423519011
+mae loss: 0.09003182500600815
+div_loss: 0.00010253870277665555
+total loss: 0.09013436734676361
+percentage of divergence loss to mae_loss: 0.11376204858926914
+mae loss: 0.08368851244449615
+div_loss: 0.00010423635103506967
+total loss: 0.08379274606704712
+percentage of divergence loss to mae_loss: 0.12439782192084327
+mae loss: 0.07453416287899017
+div_loss: 0.00010555861808825284
+total loss: 0.07463972270488739
+percentage of divergence loss to mae_loss: 0.14142418307958277
+mae loss: 0.07005555182695389
+div_loss: 0.00010752763046184555
+total loss: 0.07016307860612869
+percentage of divergence loss to mae_loss: 0.15325386599049987
+mae loss: 0.07458104193210602
+div_loss: 0.00010755052062449977
+total loss: 0.07468859106302261
+percentage of divergence loss to mae_loss: 0.14399859348497832
+mae loss: 0.08886198699474335
+div_loss: 0.00010689459304558113
+total loss: 0.08896888047456741
+percentage of divergence loss to mae_loss: 0.12014829508407489
+mae loss: 0.07605914026498795
+div_loss: 0.00010652186756487936
+total loss: 0.07616566121578217
+percentage of divergence loss to mae_loss: 0.1398555016322856
+mae loss: 0.08917925506830215
+div_loss: 0.00010709014168241993
+total loss: 0.08928634226322174
+percentage of divergence loss to mae_loss: 0.11994011510373162
+mae loss: 0.07949499040842056
+div_loss: 0.00010349559306632727
+total loss: 0.07959848642349243
+percentage of divergence loss to mae_loss: 0.13002206162023444
+mae loss: 0.07305186986923218
+div_loss: 9.835422679316252e-05
+total loss: 0.07315022498369217
+percentage of divergence loss to mae_loss: 0.13445512548333138
+mae loss: 0.0796365961432457
+div_loss: 9.626657265471295e-05
+total loss: 0.07973286509513855
+percentage of divergence loss to mae_loss: 0.12073637707593489
+mae loss: 0.09871598333120346
+div_loss: 9.84594807960093e-05
+total loss: 0.09881444275379181
+percentage of divergence loss to mae_loss: 0.09964077927488096
+mae loss: 0.120700903236866
+div_loss: 0.00010054570157080889
+total loss: 0.12080144882202148
+percentage of divergence loss to mae_loss: 0.08323219841422955
+mae loss: 0.1291515827178955
+div_loss: 0.00010289200872648507
+total loss: 0.12925447523593903
+percentage of divergence loss to mae_loss: 0.07960421373315521
+mae loss: 0.10920579731464386
+div_loss: 0.00010409583046566695
+total loss: 0.10930989682674408
+percentage of divergence loss to mae_loss: 0.095230014378898
+mae loss: 0.08945996314287186
+div_loss: 0.00010431368718855083
+total loss: 0.08956427872180939
+percentage of divergence loss to mae_loss: 0.11646795874117823
+mae loss: 0.07904494553804398
+div_loss: 0.0001048651902237907
+total loss: 0.07914981245994568
+percentage of divergence loss to mae_loss: 0.13248949929838238
+mae loss: 0.06368102133274078
+div_loss: 0.00010373767145210877
+total loss: 0.06378475576639175
+percentage of divergence loss to mae_loss: 0.1626370912699618
+mae loss: 0.0595015287399292
+div_loss: 0.00010420211037853733
+total loss: 0.059605732560157776
+percentage of divergence loss to mae_loss: 0.1748189409019848
+mae loss: 0.05384785681962967
+div_loss: 0.0001038863993017003
+total loss: 0.05395174399018288
+percentage of divergence loss to mae_loss: 0.19255429318578393
+mae loss: 0.05581802874803543
+div_loss: 0.00010542201198404655
+total loss: 0.055923450738191605
+percentage of divergence loss to mae_loss: 0.18851127852890356
+mae loss: 0.08364596217870712
+div_loss: 0.00010954376921290532
+total loss: 0.0837555080652237
+percentage of divergence loss to mae_loss: 0.13078992861890265
+mae loss: 0.08994170278310776
+div_loss: 0.0001102159294532612
+total loss: 0.09005191922187805
+percentage of divergence loss to mae_loss: 0.12239153857643081
+mae loss: 0.07606382668018341
+div_loss: 0.00010904308874160051
+total loss: 0.07617287337779999
+percentage of divergence loss to mae_loss: 0.14315212739943758
+mae loss: 0.08125821501016617
+div_loss: 0.0001095053885364905
+total loss: 0.08136772364377975
+percentage of divergence loss to mae_loss: 0.1345808677355837
+mae loss: 0.08946949988603592
+div_loss: 0.00011214355617994443
+total loss: 0.08958164602518082
+percentage of divergence loss to mae_loss: 0.12518586245716182
+mae loss: 0.09544002264738083
+div_loss: 0.00011449745943536982
+total loss: 0.09555452316999435
+percentage of divergence loss to mae_loss: 0.11982421724995207
+mae loss: 0.10082818567752838
+div_loss: 0.0001166110741905868
+total loss: 0.10094479471445084
+percentage of divergence loss to mae_loss: 0.11551965063721432
+mae loss: 0.0954975038766861
+div_loss: 0.0001184233115054667
+total loss: 0.0956159308552742
+percentage of divergence loss to mae_loss: 0.12385311782898827
+mae loss: 0.08517064154148102
+div_loss: 0.00011798168270615861
+total loss: 0.0852886214852333
+percentage of divergence loss to mae_loss: 0.1383322659595169
+mae loss: 0.08111336082220078
+div_loss: 0.00011799131607403979
+total loss: 0.08123135566711426
+percentage of divergence loss to mae_loss: 0.1452534124354242
+mae loss: 0.090619295835495
+div_loss: 0.0001189859613077715
+total loss: 0.09073828160762787
+percentage of divergence loss to mae_loss: 0.13113093966479636
+mae loss: 0.07402262836694717
+div_loss: 0.00012191663699923083
+total loss: 0.07414454221725464
+percentage of divergence loss to mae_loss: 0.16443103342926685
+mae loss: 0.053824491798877716
+div_loss: 0.00012252634041942656
+total loss: 0.05394701659679413
+percentage of divergence loss to mae_loss: 0.22712347808814298
+mae loss: 0.05507488548755646
+div_loss: 0.00011911130422959104
+total loss: 0.05519399791955948
+percentage of divergence loss to mae_loss: 0.21580481342044758
+
+Validating Epoch 1:  43%|█████████████████▋                       | 105/244 [01:09<01:17,  1.79it/s]
+Validating Epoch 1:  43%|█████████████████▊                       | 106/244 [01:09<01:11,  1.93it/s]
+Validating Epoch 1:  44%|█████████████████▉                       | 107/244 [01:10<01:07,  2.02it/s]
+Validating Epoch 1:  44%|██████████████████▏                      | 108/244 [01:10<01:04,  2.10it/s]
+Validating Epoch 1:  45%|██████████████████▎                      | 109/244 [01:11<01:25,  1.58it/s]
+Validating Epoch 1:  45%|██████████████████▍                      | 110/244 [01:12<01:16,  1.75it/s]
+Validating Epoch 1:  45%|██████████████████▋                      | 111/244 [01:12<01:15,  1.76it/s]
+Validating Epoch 1:  46%|██████████████████▊                      | 112/244 [01:13<01:09,  1.90it/s]
+Validating Epoch 1:  46%|██████████████████▉                      | 113/244 [01:13<01:17,  1.69it/s]
+Validating Epoch 1:  47%|███████████████████▏                     | 114/244 [01:14<01:10,  1.84it/s]
+Validating Epoch 1:  47%|███████████████████▎                     | 115/244 [01:14<01:06,  1.94it/s]
+Validating Epoch 1:  48%|███████████████████▍                     | 116/244 [01:15<01:02,  2.03it/s]
+Validating Epoch 1:  48%|███████████████████▋                     | 117/244 [01:16<01:15,  1.67it/s]
+Validating Epoch 1:  48%|███████████████████▊                     | 118/244 [01:16<01:09,  1.82it/s]
+Validating Epoch 1:  49%|███████████████████▉                     | 119/244 [01:16<01:04,  1.94it/s]
+Validating Epoch 1:  49%|████████████████████▏                    | 120/244 [01:17<01:00,  2.04it/s]
+Validating Epoch 1:  50%|████████████████████▎                    | 121/244 [01:18<01:25,  1.45it/s]
+Validating Epoch 1:  50%|████████████████████▌                    | 122/244 [01:18<01:14,  1.63it/s]
+Validating Epoch 1:  50%|████████████████████▋                    | 123/244 [01:19<01:07,  1.78it/s]
+Validating Epoch 1:  51%|████████████████████▊                    | 124/244 [01:19<01:03,  1.90it/s]
+Validating Epoch 1:  51%|█████████████████████                    | 125/244 [01:20<01:14,  1.60it/s]
+Validating Epoch 1:  52%|█████████████████████▏                   | 126/244 [01:21<01:06,  1.77it/s]
+Validating Epoch 1:  52%|█████████████████████▎                   | 127/244 [01:21<01:01,  1.90it/s]
+Validating Epoch 1:  52%|█████████████████████▌                   | 128/244 [01:21<00:56,  2.04it/s]
+                                                                                                    
+mae loss: 0.06111811473965645
+div_loss: 0.00011633011308731511
+total loss: 0.06123444437980652
+percentage of divergence loss to mae_loss: 0.18997496305474385
+mae loss: 0.07195746898651123
+div_loss: 0.00011587330664042383
+total loss: 0.07207334041595459
+percentage of divergence loss to mae_loss: 0.16077138366514981
+mae loss: 0.06135059893131256
+div_loss: 0.00011256907600909472
+total loss: 0.06146316975355148
+percentage of divergence loss to mae_loss: 0.18314882955184755
+mae loss: 0.04978581890463829
+div_loss: 0.00010620184184517711
+total loss: 0.04989201948046684
+percentage of divergence loss to mae_loss: 0.21286338566983853
+mae loss: 0.05217347666621208
+div_loss: 0.00010286969336448237
+total loss: 0.05227634683251381
+percentage of divergence loss to mae_loss: 0.1967805701765325
+mae loss: 0.05626485124230385
+div_loss: 0.00010348932846682146
+total loss: 0.05636833980679512
+percentage of divergence loss to mae_loss: 0.1835947782417143
+mae loss: 0.06169997900724411
+div_loss: 0.00010469413973623887
+total loss: 0.061804674565792084
+percentage of divergence loss to mae_loss: 0.16939518001148965
+mae loss: 0.08116129040718079
+div_loss: 0.00010764726903289557
+total loss: 0.08126893639564514
+percentage of divergence loss to mae_loss: 0.13245807538175672
+mae loss: 0.10607826709747314
+div_loss: 0.0001091993399313651
+total loss: 0.10618746280670166
+percentage of divergence loss to mae_loss: 0.10283637733217725
+mae loss: 0.14151199162006378
+div_loss: 0.00011088704923167825
+total loss: 0.1416228860616684
+percentage of divergence loss to mae_loss: 0.07829740821931386
+mae loss: 0.14872632920742035
+div_loss: 0.00011251772957621142
+total loss: 0.1488388478755951
+percentage of divergence loss to mae_loss: 0.07559701729904401
+mae loss: 0.11607379466295242
+div_loss: 0.0001147560469689779
+total loss: 0.11618854850530624
+percentage of divergence loss to mae_loss: 0.09876708887858865
+mae loss: 0.10104727745056152
+div_loss: 0.00011834721226477996
+total loss: 0.10116562247276306
+percentage of divergence loss to mae_loss: 0.11698362484414378
+mae loss: 0.08631201833486557
+div_loss: 0.00011903696577064693
+total loss: 0.08643105626106262
+percentage of divergence loss to mae_loss: 0.1377247611218577
+mae loss: 0.06330479681491852
+div_loss: 0.00011802772496594116
+total loss: 0.06342282146215439
+percentage of divergence loss to mae_loss: 0.18609661671449063
+mae loss: 0.055805791169404984
+div_loss: 0.00011586997425183654
+total loss: 0.05592166259884834
+percentage of divergence loss to mae_loss: 0.2072005174149146
+mae loss: 0.0570492222905159
+div_loss: 0.00011162907321704552
+total loss: 0.05716085061430931
+percentage of divergence loss to mae_loss: 0.19528938428551124
+mae loss: 0.05505761131644249
+div_loss: 0.00011104077566415071
+total loss: 0.055168651044368744
+percentage of divergence loss to mae_loss: 0.2012751328192663
+mae loss: 0.06883922964334488
+div_loss: 0.00011119441478513181
+total loss: 0.06895042210817337
+percentage of divergence loss to mae_loss: 0.16126719951138754
+mae loss: 0.07472878694534302
+div_loss: 0.0001093797036446631
+total loss: 0.07483816891908646
+percentage of divergence loss to mae_loss: 0.14615497041746472
+mae loss: 0.061272408813238144
+div_loss: 0.00010882898641284555
+total loss: 0.06138123944401741
+percentage of divergence loss to mae_loss: 0.17730007963117578
+mae loss: 0.05347532033920288
+div_loss: 0.0001116432249546051
+total loss: 0.053586963564157486
+percentage of divergence loss to mae_loss: 0.20834027070957142
+mae loss: 0.04816731438040733
+div_loss: 0.00011120474664494395
+total loss: 0.04827851802110672
+percentage of divergence loss to mae_loss: 0.23034001705753837
+mae loss: 0.05082612484693527
+div_loss: 0.00010840129107236862
+total loss: 0.050934527069330215
+percentage of divergence loss to mae_loss: 0.21282477193675867
+Traceback (most recent call last):
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 2793, in <module>
+    trainer.main_process()
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 1737, in main_process
+    self.valid_epoch()
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 2305, in valid_epoch
+    for batch_idx, (val_input, val_label) in enumerate(tqdm(self.val_loader, desc=f"Validating Epoch {self.epoch+1}", leave=False, ncols=100)):
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1329, in _next_data
+    idx, data = self._get_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1285, in _get_data
+    success, data = self._try_get_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1133, in _try_get_data
+    data = self._data_queue.get(timeout=timeout)
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/queue.py", line 180, in get
+    self.not_empty.wait(remaining)
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/threading.py", line 324, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 2793, in <module>
+    trainer.main_process()
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 1737, in main_process
+    self.valid_epoch()
+  File "/home/aimlab/ylchou109/Allen_Taiwan-Aurora-Foundation-Model/Stage2/Encoder_Backboneout_check_div_on.py", line 2305, in valid_epoch
+    for batch_idx, (val_input, val_label) in enumerate(tqdm(self.val_loader, desc=f"Validating Epoch {self.epoch+1}", leave=False, ncols=100)):
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1329, in _next_data
+    idx, data = self._get_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1285, in _get_data
+    success, data = self._try_get_data()
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1133, in _try_get_data
+    data = self._data_queue.get(timeout=timeout)
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/queue.py", line 180, in get
+    self.not_empty.wait(remaining)
+  File "/home/aimlab/.conda/envs/new_aurora_env/lib/python3.10/threading.py", line 324, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mDiv_Hdiv_Check_Div_On[0m at: [34mhttps://wandb.ai/30033allen-national-chengchi-university/Aurora_Stage2/runs/yrvj1it2[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20260111_052052-yrvj1it2/logs[0m
