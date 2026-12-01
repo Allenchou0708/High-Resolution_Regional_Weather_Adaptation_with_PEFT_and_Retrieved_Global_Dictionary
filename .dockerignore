@@ -1,0 +1,6 @@
+# The image builds only the environment. Mount the repository and data at runtime.
+*
+!Dockerfile
+!Stage1_and_Stage3/
+!Stage1_and_Stage3/environment_settings/
+!Stage1_and_Stage3/environment_settings/environment.yml
