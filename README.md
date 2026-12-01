@@ -1,10 +1,18 @@
 # High-Resolution Regional Weather Adaptation with PEFT and Retrieved Global Dictionary
 
+This is a project...
+
+{
+Recent weather foundation models provide efficient global forecasting, but they often struggle to capture mesoscale atmospheric dynamics driven by localized, complex atmospheric interactions. Regional fine-tuning enhances local accuracy, yet it can weaken access to the planetary-scale context learned during global pretraining, which is helpful for reliable predictions. To address this trade-off, we propose a three-stage framework that adapts a pretrained global weather foundation model to high-resolution regional forecasting with Low-Rank Adaptation (LoRA) fine-tuning, multi-resolution supervision, and retrieved global contextual representations from a learned atmospheric dictionary. Experiments on the High-Resolution Rapid Refresh (HRRR) dataset over the contiguous United States (CONUS) and a meteorologically distinct Western Pacific region achieve an average 7% RMSE reduction compared with a LoRA-Only regional baseline, demonstrating enhanced capabilities in high-resolution regional atmospheric forecasting.
+}
+
+
+
+
 ## KDD run scripts
 
-The delivered run scripts are in `Stage1_and_Stage3/KDD_RUNS`.  Although the
-older experiment paths in some scripts say `Stage3`, the runnable source tree
-in this repository is `Stage1_and_Stage3`; use that directory as `STAGE_ROOT`.
+The delivered run scripts are in `Stage1_and_Stage3/Training_Testing_Bash`.
+Use `Stage1_and_Stage3` as `STAGE_ROOT`.
 
 ```bash
 PROJECT_ROOT=/scratch3/users/ylchou109/High-Resolution_Regional_Weather_Adaptation_with_PEFT_and_Retrieved_Global_Dictionary
@@ -31,9 +39,9 @@ Run one of the following commands from `$STAGE_ROOT`.
 
 | Region | Command | Dataset |
 | --- | --- | --- |
-| Central | `bash KDD_RUNS/Stage1/3year/Stage1_Train_3year_Central.sh` | `/scratch3/users/ylchou109/regrid_hrrr_central` |
-| West | `bash KDD_RUNS/Stage1/3year/Stage1_Train_3year_West.sh` | `/scratch3/users/ylchou109/regrid_hrrr_west` |
-| East | `bash KDD_RUNS/Stage1/3year/Stage1_Train_3year_East.sh` | `/scratch3/users/ylchou109/regrid_hrrr_east` |
+| Central | `bash Training_Testing_Bash/Stage1/3year/Stage1_Train_3year_Central.sh` | `/scratch3/users/ylchou109/regrid_hrrr_central` |
+| West | `bash Training_Testing_Bash/Stage1/3year/Stage1_Train_3year_West.sh` | `/scratch3/users/ylchou109/regrid_hrrr_west` |
+| East | `bash Training_Testing_Bash/Stage1/3year/Stage1_Train_3year_East.sh` | `/scratch3/users/ylchou109/regrid_hrrr_east` |
 
 The West and East data directories are intentionally configured even though
 they do not yet exist.  Those two scripts accept overrides without editing
@@ -42,7 +50,7 @@ the files:
 ```bash
 CUDA_VISIBLE_DEVICES=0 DATA_DIR=/path/to/regrid_hrrr_west \
   CODEBOOK_PATH=/path/to/Codebook-4096Kmeans-1922_1_4year.pth \
-  bash KDD_RUNS/Stage1/3year/Stage1_Train_3year_West.sh
+  bash Training_Testing_Bash/Stage1/3year/Stage1_Train_3year_West.sh
 ```
 
 All three Stage 1 training scripts use 2021--2023 for training and 2024 for
@@ -52,14 +60,13 @@ validation/testing, lead time 6, and `lora_updec` with `--freeze_stage2`.
 
 | Region | Command |
 | --- | --- |
-| Central | `bash KDD_RUNS/Stage1/3year/Stage1_Test_3year_Central.sh` |
-| East | `bash KDD_RUNS/Stage1/3year/Stage1_Test_3year_East.sh` |
-| West | `bash KDD_RUNS/Stage1/3year/Stage1_Test_3year_West.sh` |
+| Central | `bash Training_Testing_Bash/Stage1/3year/Stage1_Test_3year_Central.sh` |
+| East | `bash Training_Testing_Bash/Stage1/3year/Stage1_Test_3year_East.sh` |
+| West | `bash Training_Testing_Bash/Stage1/3year/Stage1_Test_3year_West.sh` |
 
-These are preserved historical evaluation configurations.  Before submitting
-them on this machine, update their `--data_dir`, `--root_dir`,
-`--codebook_path`, and `--test_checkpoint_path` values: they still point to
-the original `/work/allenchou78/...` experiment locations.
+The scripts use this account's regional data locations, project root, codebook,
+and three-year Stage2 checkpoints. East and West runs become available after
+their corresponding regional datasets have been created.
 
 ### Stage 3: three-year train and test
 
@@ -73,47 +80,17 @@ The six primary runs are:
 For example:
 
 ```bash
-bash KDD_RUNS/Stage3/3year/Stage3_Train_3year_Central.sh
-bash KDD_RUNS/Stage3/3year/Stage3_Test_3year_Central.sh
+bash Training_Testing_Bash/Stage3/3year/Stage3_Train_3year_Central.sh
+bash Training_Testing_Bash/Stage3/3year/Stage3_Test_3year_Central.sh
 ```
 
-As with the preserved Stage 1 evaluation scripts, inspect and replace the
-hard-coded `--data_dir`, `--root_dir`, codebook, and checkpoint paths before
-running on another filesystem.  Training scripts use 2021--2023 for training;
-the test scripts load their `--test_checkpoint_path` and evaluate 2024.
-
-### Stage 3: lead-time sweeps
-
-Each script loops over the lead times declared near its top and runs a test
-for each value:
-
-```bash
-bash KDD_RUNS/Stage3/3year/leadtime/Stage3_Test_3year_Central_leadtimes_12_24.sh
-bash KDD_RUNS/Stage3/3year/leadtime/Stage3_Test_3year_Central_leadtimes_48_72.sh
-bash KDD_RUNS/Stage3/3year/leadtime/Stage3_Test_3year_East_leadtimes.sh
-bash KDD_RUNS/Stage3/3year/leadtime/Stage3_Test_3year_West_leadtimes.sh
-```
-
-Note that `Stage3_Test_3year_Central_leadtimes_12_24.sh` currently contains
-an East-zone configuration despite its filename; review that configuration
-before using it as a Central sweep.
-
-### Stage 3: rollout-step tests
-
-```bash
-bash KDD_RUNS/Stage3/3year/rollout_step/Stage3_Test_3year_Central_rollout_4.sh
-bash KDD_RUNS/Stage3/3year/rollout_step/Stage3_Test_3year_Central_rollout_10.sh
-bash KDD_RUNS/Stage3/3year/rollout_step/Stage3_Test_3year_East_rollout.sh
-bash KDD_RUNS/Stage3/3year/rollout_step/Stage3_Test_3year_West_rollout.sh
-```
-
-The Central scripts run rollout steps 4 and 10 separately.  East and West
-scripts each run both rollout steps 4 and 10 in sequence.  They require the
-region-specific Stage 3 checkpoint declared in each script.
+Training scripts use 2021--2023 for training; test scripts load their
+`--test_checkpoint_path` and evaluate 2024. East and West require their
+configured regional datasets to exist.
 
 ## Delivery cleanup
 
 See `UNUSED_FILES_FOR_KDD_RUNS.md` for the conservative, safe-to-remove list
-derived from the 20 KDD scripts and their Python import chain.  Do not remove
+derived from the 12 delivery scripts and their Python import chain. Do not remove
 the files listed there until the external data, codebook, and checkpoints have
 been kept available at the paths configured for the selected run.
