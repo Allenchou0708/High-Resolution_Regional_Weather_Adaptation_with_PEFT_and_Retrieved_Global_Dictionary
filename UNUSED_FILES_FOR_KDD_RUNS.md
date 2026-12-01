@@ -1,12 +1,12 @@
 # Safe-to-remove files for the KDD runs
 
-This list is intentionally conservative.  All 20 shell scripts in
+This list is intentionally conservative. All 20 shell scripts in
 `Stage1_and_Stage3/KDD_RUNS` invoke `Encoder_Backboneout.py`; its import chain
 requires `dataset.py`, `dataset_hrrr.py`, `global_context.py`, the complete
-`aurora/` package, and the complete `CodeFormer/basicsr/` package.  None of
+`aurora/` package, and the complete `CodeFormer/basicsr/` package. None of
 those required paths appear below.
 
-You can remove the following paths manually without changing the behaviour of
+You can manually remove the following paths without changing the behaviour of
 the KDD shell scripts:
 
 ```text
@@ -48,7 +48,7 @@ Stage1_and_Stage3/environment_settings/
 
 `aurora/model/aurora_vq.py` imports `vqgan_arch` from
 `CodeFormer/basicsr`, and importing `basicsr` initializes several of its
-subpackages.  Keeping the entire `basicsr/` directory avoids a fragile partial
-prune.  The script runtime also depends on external regional data, codebook
+subpackages. Keeping the entire `basicsr/` directory avoids a fragile partial
+prune. The script runtime also depends on external regional data, codebook
 files, and test checkpoints; those are not part of this source-file cleanup
 list.
